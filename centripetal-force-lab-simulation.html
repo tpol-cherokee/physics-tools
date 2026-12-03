@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centripetal Force Lab</title>
+<meta name="description" content="Virtual whirling-stopper centripetal force lab for AP Physics 1 — Cherokee High School">
+<style>
+  :root{
+    --orange:#E87722; --orange-dk:#b85a12; --ink:#1f2328; --muted:#5b6470; --line:#d5d9de;
+    --bg:#f4f5f7; --card:#ffffff; --good:#1e7a3c; --good-bg:#e6f4ea; --warn:#9a5700; --warn-bg:#fff4e0;
+    --bad:#b42318; --bad-bg:#fdecea; --idle-bg:#eef0f3;
+    color-scheme: light;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:1220px;margin:0 auto;padding:16px}
+  header.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;border-bottom:4px solid var(--orange);padding-bottom:10px;margin-bottom:16px}
+  header.top h1{margin:0;font-size:1.6rem;letter-spacing:.2px}
+  header.top .sub{color:var(--muted);font-size:.92rem}
+  .namebox label{display:block;font-size:.8rem;color:var(--muted);font-weight:600}
+  .namebox input{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;width:260px;max-width:100%}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}
+  @media (max-width:940px){.grid{grid-template-columns:minmax(0,1fr)}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .stage canvas{width:100%;aspect-ratio:760/560;display:block;border-radius:10px;border:1px solid var(--line);background:#fbfbfc;touch-action:manipulation}
+  .whirl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:12px}
+  .rate{display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1 1 320px;min-width:0}
+  .rate label{font-weight:700;font-size:.9rem;white-space:nowrap}
+  .rate input[type=range]{flex:1;min-width:80px;accent-color:var(--orange)}
+  .rate .end{font-size:.75rem;color:var(--muted)}
+  .status{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;font-weight:600;font-size:.92rem;width:100%}
+  .status .dot{width:12px;height:12px;border-radius:50%;flex:none;background:currentColor}
+  .status.idle{background:var(--idle-bg);color:var(--muted)}
+  .status.good{background:var(--good-bg);color:var(--good)}
+  .status.warn{background:var(--warn-bg);color:var(--warn)}
+  .status.bad{background:var(--bad-bg);color:var(--bad)}
+  button{font:inherit;cursor:pointer;border:1px solid #b9c0c8;background:#fff;color:var(--ink);border-radius:8px;padding:7px 12px}
+  button:hover:not(:disabled){border-color:var(--orange)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  button.primary{background:var(--orange);border-color:var(--orange-dk);color:#fff;font-weight:700}
+  button.primary:hover:not(:disabled){background:var(--orange-dk)}
+  button.sm{padding:5px 9px;min-width:34px}
+  .panel{display:flex;flex-direction:column;gap:12px}
+  .panel h3{margin:0 0 8px;font-size:.95rem;display:flex;align-items:center;gap:8px}
+  .panel h3 .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:.75rem}
+  .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .seg.two{grid-template-columns:1fr 1fr}
+  .seg button{padding:7px 4px;line-height:1.2}
+  .seg button small{display:block;font-size:.72rem;color:var(--muted)}
+  .seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .seg button.on small{color:#d6dae0}
+  .lbl{font-size:.8rem;color:var(--muted);margin:8px 0 4px;font-weight:600}
+  .lcdrow{display:flex;align-items:baseline;gap:6px;background:#1d2a22;color:#9ff3b5;border-radius:8px;padding:6px 12px;justify-content:flex-end;font-variant-numeric:tabular-nums}
+  .lcd{font:700 1.7rem/1.1 ui-monospace,"SFMono-Regular",Consolas,monospace}
+  .lcdrow span{font-size:.9rem}
+  .pan{font-size:.82rem;color:var(--muted);margin:4px 0 8px}
+  .btnrow{display:flex;gap:6px;flex-wrap:wrap}
+  .btnrow button{flex:1}
+  .sw{font:700 2.4rem/1 ui-monospace,"SFMono-Regular",Consolas,monospace;text-align:center;font-variant-numeric:tabular-nums;background:#f0f1f3;border-radius:8px;padding:8px 0;margin-bottom:8px}
+  .sw small{font-size:1rem;color:var(--muted)}
+  .revs{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:.9rem}
+  .revs b{font:700 1.3rem ui-monospace,Consolas,monospace;min-width:2.5ch;text-align:right}
+  .checks{display:flex;flex-direction:column;gap:2px;margin-top:6px;font-size:.84rem;color:var(--muted)}
+  .msg{font-size:.86rem;margin-top:8px;min-height:1.2em}
+  .msg.ok{color:var(--good)} .msg.err{color:var(--bad)}
+  .kbd{font:600 .78rem ui-monospace,Consolas,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:#fff}
+  section.data{margin-top:16px}
+  .data-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+  .data-head h2{margin:0;font-size:1.2rem}
+  .tools{display:flex;gap:6px;flex-wrap:wrap}
+  .tables{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px}
+  @media (max-width:900px){.tables{grid-template-columns:minmax(0,1fr)}}
+  .tscroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
+  caption{text-align:left;font-weight:700;padding:0 0 6px}
+  caption span{font-weight:400;color:var(--muted)}
+  th,td{border:1px solid #aab2bb;padding:5px 7px;text-align:center}
+  th{background:#eef0f3;font-size:.8rem;line-height:1.2}
+  td.chk.good{color:var(--good);font-weight:600;white-space:nowrap}
+  td.chk.flag{color:var(--warn);font-size:.8rem}
+  td.empty{color:var(--muted);font-style:italic}
+  .del{border:none;background:none;color:var(--muted);padding:2px 6px}
+  .del:hover{color:var(--bad)}
+  .hint{color:var(--muted);font-size:.88rem;margin:6px 0 0}
+  details{margin-top:16px}
+  details summary{cursor:pointer;font-weight:700}
+  details ol,details ul{margin:8px 0 0;padding-left:22px}
+  details li{margin:3px 0}
+  footer{color:var(--muted);font-size:.8rem;text-align:center;margin:18px 0 6px}
+  .print-only{display:none}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  @media (max-width:420px){.wrap{padding:10px}.sw{font-size:2rem}}
+  @media print{
+    @page{margin:0.6in}
+    body{background:#fff;color:#000;font-size:11pt}
+    .no-print{display:none!important}
+    .print-only{display:block}
+    header.top{border-bottom:2px solid #000}
+    .namebox input::placeholder{color:transparent}
+    .namebox input{border:none;border-bottom:1px solid #000;border-radius:0;padding:0 4px;width:auto}
+    .card{border:none;padding:0}
+    .tables{grid-template-columns:1fr;gap:18px}
+    th{background:#fff;border:1px solid #000;font-size:9.5pt}
+    td{border:1px solid #000}
+    td.chk.good,td.chk.flag{color:#000}
+    caption span{color:#000}
+    .hint{color:#000}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Centripetal Force Lab — Simulation</h1>
+      <div class="sub">AP Physics 1 · Whirling-stopper apparatus · Use with the Centripetal Force Lab template</div>
+    </div>
+    <div class="namebox">
+      <label for="studentName">Name(s)</label>
+      <input id="studentName" type="text" placeholder="Type your name" autocomplete="name">
+    </div>
+  </header>
+
+  <div class="grid no-print">
+    <div class="stage card">
+      <canvas id="sim" role="img" aria-label="A student whirls a rubber stopper on a cord above their head. The cord runs through a tube and holds hanging washers. A close-up shows the gap between the cord-stopper clip and the bottom of the tube."></canvas>
+      <div class="whirl">
+        <button id="whirlBtn" class="primary">Start whirling</button>
+        <div class="rate">
+          <label for="rate">Whirl rate</label>
+          <span class="end">slower</span>
+          <button class="sm" data-d="-0.05" title="Much slower (Shift + ←)" aria-label="Much slower">«</button>
+          <button class="sm" data-d="-0.005" title="A little slower (←)" aria-label="A little slower">‹</button>
+          <input id="rate" type="range" min="0.80" max="6.50" step="0.001" value="2.000" aria-label="Whirl rate">
+          <button class="sm" data-d="0.005" title="A little faster (→)" aria-label="A little faster">›</button>
+          <button class="sm" data-d="0.05" title="Much faster (Shift + →)" aria-label="Much faster">»</button>
+          <span class="end">faster</span>
+        </div>
+        <div id="status" class="status idle" aria-live="polite"><span class="dot"></span><span id="statusText">Not whirling yet.</span></div>
+      </div>
+    </div>
+
+    <aside class="panel">
+      <div class="card">
+        <h3><span class="n">1</span>Set up the apparatus</h3>
+        <div class="lbl">Radius (stopper to top of tube)</div>
+        <div class="seg two" id="radiusSeg">
+          <button data-r="0.30" class="on">30.00 cm<small>Data Table #1</small></button>
+          <button data-r="0.60">60.00 cm<small>Data Table #2</small></button>
+        </div>
+        <div class="lbl">Washers on the bent paper clip</div>
+        <div class="seg" id="washerSeg">
+          <button data-n="8" class="on">8</button>
+          <button data-n="12">12</button>
+          <button data-n="16">16</button>
+          <button data-n="20">20</button>
+        </div>
+        <div class="msg" id="setupMsg"></div>
+      </div>
+
+      <div class="card">
+        <h3><span class="n">2</span>Electronic balance</h3>
+        <div class="lcdrow"><div class="lcd" id="lcd">0.00000</div><span>kg</span></div>
+        <div class="pan" id="panItem">Pan is empty.</div>
+        <div class="btnrow">
+          <button id="massStopper">Mass stopper</button>
+          <button id="massWashers">Mass washers</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="n">3</span>Stopwatch</h3>
+        <div class="sw"><span id="swDisp">0.00</span> <small>s</small></div>
+        <div class="btnrow">
+          <button id="swStart" class="primary">Start</button>
+          <button id="swReset">Reset</button>
+        </div>
+        <div class="revs"><span>Revolutions since Start</span><b id="revCount">0</b></div>
+        <div class="checks">
+          <label><input type="checkbox" id="showRevs" checked> Show revolution counter</label>
+          <label><input type="checkbox" id="tickSound"> Click each revolution (sound)</label>
+          <span><span class="kbd">Space</span> starts / stops the stopwatch</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="n">4</span>Record</h3>
+        <button id="recordBtn" class="primary" style="width:100%">Record trial</button>
+        <div class="msg" id="recMsg">Time 30 revolutions, stop the stopwatch, then record.</div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="data card">
+    <div class="data-head">
+      <h2>Your measured data</h2>
+      <div class="tools no-print">
+        <button id="copyBtn">Copy data</button>
+        <button id="printBtn">Print data sheet</button>
+        <button id="clearBtn">Clear all data</button>
+      </div>
+    </div>
+    <div class="print-only" id="printMeta"></div>
+    <p class="hint">Transfer one good (✓) trial for each washer count to your lab template. Column 2 (weight) and all calculated columns are yours to compute — use g = 9.80000 m/s². Rubber stopper mass = 0.01450 kg.</p>
+    <div class="tables">
+      <div class="tscroll"><table id="t1">
+        <caption>Data Table #1 <span>— Radius R = 0.3000 m</span></caption>
+        <thead><tr><th>Trial</th><th># of washers</th><th>Hanging mass (washers) [kg]</th><th>Time for 30 revolutions [s]</th><th>Check</th><th class="no-print"><span class="sr">Delete</span></th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <div class="tscroll"><table id="t2">
+        <caption>Data Table #2 <span>— Radius R = 0.6000 m</span></caption>
+        <thead><tr><th>Trial</th><th># of washers</th><th>Hanging mass (washers) [kg]</th><th>Time for 30 revolutions [s]</th><th>Check</th><th class="no-print"><span class="sr">Delete</span></th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <details class="card no-print" open>
+    <summary>How to collect your data (matches the lab procedure)</summary>
+    <ol>
+      <li><b>Mass the rubber stopper</b> on the balance (step 4). Choose the <b>30.00 cm</b> radius for Data Table #1 (step 5).</li>
+      <li>Choose <b>8 washers</b> and <b>mass them</b> (step 6). This is column 1, Hanging Mass.</li>
+      <li>Click <b>Start whirling</b>. Adjust the <b>whirl rate</b> until the cord-stopper clip sits about <b>2 cm below the bottom of the tube</b> (step 7). Watch the close-up: the status bar turns green when the radius is holding steady at the right value. Too slow and the stopper spirals in; too fast and the clip hits the tube.</li>
+      <li>When it is steady, <b>start the stopwatch</b>, let the stopper make <b>30 complete revolutions</b>, then <b>stop</b> (step 9). Keep the status green the whole time.</li>
+      <li>Click <b>Record trial</b>. If the check column shows a warning, do that trial again.</li>
+      <li>Stop whirling, change to <b>12, 16, then 20 washers</b> and repeat (steps 14–15).</li>
+      <li>Switch to the <b>60.00 cm</b> radius and repeat for Data Table #2 (step 16).</li>
+      <li><b>Copy</b> or <b>print</b> your data and finish the calculations and graphs on your lab template.</li>
+    </ol>
+    <p class="hint">Keyboard: <span class="kbd">←</span> <span class="kbd">→</span> fine-tune the whirl rate, <span class="kbd">Shift</span> + arrows for bigger steps, <span class="kbd">Space</span> for the stopwatch.</p>
+  </details>
+
+  <details class="card no-print">
+    <summary>About this simulation</summary>
+    <ul>
+      <li>The tension in the cord equals the weight of the hanging washers. The stopper's radius settles where that tension supplies exactly the centripetal force needed at your whirl rate, just like the real apparatus.</li>
+      <li>The stopper's path droops below the top of the tube, as in the real lab, because the cord must also hold up the stopper's weight. Measuring the radius along the cord (top of tube to stopper) still gives F<sub>c</sub> = m v²/R.</li>
+      <li>Your data contains realistic experimental error: a slightly unsteady hand, a little friction where the cord runs over the tube, and your own stopwatch reaction time.</li>
+      <li>Every computer gets its own set of washers, so no two students' data are identical. Your data is saved in this browser until you clear it.</li>
+    </ul>
+  </details>
+
+  <footer>Cherokee High School · AP Physics 1 · Room D-207</footer>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  // ---------- constants ----------
+  const G = 9.80;              // m/s^2
+  const M_STOPPER = 0.01450;   // kg
+  const TUBE_LEN = 0.15;       // m
+  const GAP0 = 0.02;           // target gap between cord-stopper and tube bottom (m)
+  const TOL = 0.006;           // allowed radius error (m)
+  const L_REST = 0.03;         // stopper resting near top of tube
+  const KEY = 'cfl-sim-v1';
+  const TAU = Math.PI * 2;
+
+  // ---------- storage ----------
+  const store = {
+    get(){ try { return JSON.parse(localStorage.getItem(KEY)); } catch(e){ return null; } },
+    set(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} }
+  };
+  const rnd = (a,b) => a + Math.random()*(b-a);
+  const gauss = () => { let u=0,v=0; while(!u)u=Math.random(); while(!v)v=Math.random(); return Math.sqrt(-2*Math.log(u))*Math.cos(TAU*v); };
+
+  let saved = store.get() || {};
+  if (!Array.isArray(saved.washers) || saved.washers.length !== 20) {
+    const base = rnd(3.30, 3.70); // grams per washer for this computer's set
+    saved.washers = Array.from({length:20}, () => +(base + 0.05*gauss()).toFixed(3));
+    saved.eps = rnd(-0.015, 0.025);   // friction at the tube
+    saved.ph = [rnd(0,TAU), rnd(0,TAU)];
+  }
+  if (!Array.isArray(saved.log)) saved.log = [];
+  if (typeof saved.name !== 'string') saved.name = '';
+  const save = () => store.set(saved);
+  save();
+
+  const hangingMass = n => Math.round(saved.washers.slice(0,n).reduce((a,b)=>a+b,0)*100)/100000; // kg, balance resolution 0.01 g
+
+  // ---------- state ----------
+  const S = {
+    R: 0.30, n: 8, whirling: false, rate: 2.0, // stopper speed (m/s) set by the hand
+    L: L_REST, phi: 0, omega: 0, touch: false, lastT: null,
+    balance: null,
+    sw: { running:false, t0:0, elapsed:0, phi0:0, revs:0, n:8, R:0.30, bad:false, touched:false },
+    lastRevIdx: 0
+  };
+
+  // ---------- elements ----------
+  const $ = id => document.getElementById(id);
+  const cv = $('sim'), ctx = cv.getContext('2d');
+  const rateEl = $('rate');
+
+  // ---------- audio ----------
+  let actx = null;
+  function click(){
+    if (!actx) return;
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.frequency.value = 1400; g.gain.setValueAtTime(0.12, actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + 0.04);
+    o.connect(g).connect(actx.destination); o.start(); o.stop(actx.currentTime + 0.05);
+  }
+
+  // ---------- physics ----------
+  function step(now){
+    if (S.lastT === null){ S.lastT = now; return; }
+    const dt = (now - S.lastT)/1000; S.lastT = now;
+    if (dt <= 0) return;
+    const t = now/1000;
+    const T = hangingMass(S.n)*G*(1 + saved.eps);
+    if (S.whirling){
+      const wob = 1 + 0.0012*(0.6*Math.sin(TAU*0.13*t + saved.ph[0]) + 0.4*Math.sin(TAU*0.31*t + saved.ph[1]));
+      const v = S.rate*wob;              // the hand sets the stopper's speed
+      const Lmax = S.R + GAP0;
+      let Leq = M_STOPPER*v*v/T;         // radius where the washers' pull = m v^2 / r
+      S.touch = Leq >= Lmax;
+      Leq = Math.min(Math.max(Leq, 0.04), Lmax);
+      S.L += (Leq - S.L)*(1 - Math.exp(-dt/0.35));
+      if (S.touch && S.L > Lmax) S.L = Lmax;
+      const om = v/Math.max(S.L, 0.04);
+      S.phi += om*dt;
+      S.omega = om;
+    } else {
+      S.L += (L_REST - S.L)*(1 - Math.exp(-dt/0.25));
+      S.omega = 0; S.touch = false;
+    }
+    if (S.sw.running){
+      if (!S.whirling || S.touch || Math.abs(S.L - S.R) > TOL) S.sw.bad = true;
+      if (S.touch) S.sw.touched = true;
+    }
+    const idx = Math.floor(S.phi/TAU);
+    if (idx !== S.lastRevIdx){ S.lastRevIdx = idx; if ($('tickSound').checked && S.whirling) click(); }
+  }
+
+  // ---------- drawing ----------
+  let dpr = 1, W = 760, H = 560;
+  function resize(){
+    const r = cv.getBoundingClientRect();
+    W = Math.max(200, r.width); H = Math.max(150, r.height);
+    dpr = window.devicePixelRatio || 1;
+    cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(cv); else window.addEventListener('resize', resize);
+  resize();
+
+  function draw(){
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const s = H/2.75, gy = H - 22;
+    const X = x => x*s, Y = y => gy - y*s;
+    const px = (W*0.33)/s;
+    const tubeX = px + 0.30, tubeTop = 2.12, tubeBot = tubeTop - TUBE_LEN;
+    const fs = Math.max(10, Math.round(H*0.024));
+
+    // background
+    ctx.fillStyle = '#fbfbfc'; ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle = '#eef0f3'; ctx.lineWidth = 1;
+    for (let gx = 0; gx < W; gx += s*0.25){ ctx.beginPath(); ctx.moveTo(gx,0); ctx.lineTo(gx,gy); ctx.stroke(); }
+    for (let yy = gy; yy > 0; yy -= s*0.25){ ctx.beginPath(); ctx.moveTo(0,yy); ctx.lineTo(W,yy); ctx.stroke(); }
+    ctx.fillStyle = '#e9ebee'; ctx.fillRect(0,gy,W,H-gy);
+    ctx.strokeStyle = '#9aa3ad'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0,gy); ctx.lineTo(W,gy); ctx.stroke();
+
+    // scale bar
+    const sbx = 14, sby = H - 8;
+    ctx.strokeStyle = '#333'; ctx.lineWidth = 2; ctx.beginPath();
+    ctx.moveTo(sbx, sby-5); ctx.lineTo(sbx, sby); ctx.lineTo(sbx+0.5*s, sby); ctx.lineTo(sbx+0.5*s, sby-5); ctx.stroke();
+    ctx.fillStyle = '#333'; ctx.font = `${fs-1}px system-ui,sans-serif`; ctx.textBaseline = 'bottom';
+    ctx.fillText('50 cm', sbx + 0.5*s + 6, sby + 1);
+
+    // orbit geometry (conical: cord droops so it can hold up the stopper's weight)
+    const M = hangingMass(S.n);
+    const sinT = Math.min(0.95, M_STOPPER/(M*(1+saved.eps)));
+    const cosT = Math.sqrt(1 - sinT*sinT);
+    const r = S.L*cosT, cy = tubeTop - S.L*sinT, k = 0.30;
+    const pos = ph => ({ x: tubeX + r*Math.cos(ph), y: cy - r*k*Math.sin(ph), d: Math.sin(ph) });
+
+    function stopperAt(p, alpha){
+      const rad = 0.024*(1 + 0.12*p.d)*s;
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = '#202020'; ctx.beginPath(); ctx.arc(X(p.x), Y(p.y), rad, 0, TAU); ctx.fill();
+      if (alpha > 0.9){ ctx.fillStyle = '#6b6b6b'; ctx.beginPath(); ctx.arc(X(p.x)-rad*0.35, Y(p.y)-rad*0.35, rad*0.3, 0, TAU); ctx.fill(); }
+      ctx.globalAlpha = 1;
+    }
+    function whirlLayer(front){
+      if (!S.whirling) return;
+      const gap = Math.min(S.omega*0.010, 0.22);
+      for (let i = 7; i >= 1; i--){
+        const p = pos(S.phi - i*gap);
+        if ((p.d >= 0) === front) stopperAt(p, 0.22*(1 - i/8));
+      }
+      const p = pos(S.phi);
+      if ((p.d >= 0) === front){
+        ctx.strokeStyle = '#7a6a4f'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(X(tubeX), Y(tubeTop)); ctx.lineTo(X(p.x), Y(p.y)); ctx.stroke();
+        stopperAt(p, 1);
+      }
+    }
+
+    // orbit path
+    if (S.whirling){
+      ctx.setLineDash([4,5]); ctx.strokeStyle = '#a9b1ba'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.ellipse(X(tubeX), Y(cy), r*s, r*k*s, 0, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+    }
+    whirlLayer(false);
+
+    // ---- person ----
+    const limb = (pts, w, col) => {
+      ctx.strokeStyle = col; ctx.lineWidth = w*s; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(X(pts[0][0]), Y(pts[0][1]));
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(X(pts[i][0]), Y(pts[i][1]));
+      ctx.stroke();
+    };
+    const skin = '#e3b98f', shirt = '#E87722', pants = '#3f4a59', shoe = '#22262b';
+    // legs
+    limb([[px-0.08,0.95],[px-0.10,0.50],[px-0.11,0.07]], 0.10, pants);
+    limb([[px+0.08,0.95],[px+0.10,0.50],[px+0.11,0.07]], 0.10, pants);
+    ctx.fillStyle = shoe;
+    ctx.beginPath(); ctx.ellipse(X(px-0.14), Y(0.035), 0.08*s, 0.035*s, 0, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(X(px+0.14), Y(0.035), 0.08*s, 0.035*s, 0, 0, TAU); ctx.fill();
+    // left arm (down)
+    limb([[px-0.17,1.40],[px-0.25,1.13],[px-0.23,0.90]], 0.075, shirt);
+    ctx.fillStyle = skin; ctx.beginPath(); ctx.arc(X(px-0.23), Y(0.87), 0.045*s, 0, TAU); ctx.fill();
+    // torso
+    ctx.fillStyle = shirt; ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(X(px-0.20), Y(1.46), 0.40*s, 0.54*s, 0.07*s); else ctx.rect(X(px-0.20), Y(1.46), 0.40*s, 0.54*s);
+    ctx.fill();
+    ctx.fillStyle = '#c75f12'; ctx.fillRect(X(px-0.20), Y(0.98), 0.40*s, 0.05*s);
+    // neck + head
+    ctx.fillStyle = skin; ctx.fillRect(X(px-0.04), Y(1.52), 0.08*s, 0.08*s);
+    ctx.beginPath(); ctx.arc(X(px), Y(1.61), 0.115*s, 0, TAU); ctx.fill();
+    ctx.fillStyle = '#3b2f2a'; ctx.beginPath(); ctx.arc(X(px), Y(1.64), 0.118*s, Math.PI*1.05, Math.PI*1.95); ctx.fill();
+    // goggles
+    ctx.fillStyle = '#2b2f36'; ctx.fillRect(X(px-0.12), Y(1.635), 0.24*s, 0.018*s);
+    ctx.fillStyle = '#cfe8f5'; ctx.strokeStyle = '#2b2f36'; ctx.lineWidth = Math.max(1, 0.008*s);
+    ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(X(px-0.095), Y(1.655), 0.19*s, 0.055*s, 0.02*s); else ctx.rect(X(px-0.095), Y(1.655), 0.19*s, 0.055*s);
+    ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(X(px), Y(1.655)); ctx.lineTo(X(px), Y(1.60)); ctx.stroke();
+    // smile
+    ctx.strokeStyle = '#7a4a2c'; ctx.lineWidth = Math.max(1, 0.008*s);
+    ctx.beginPath(); ctx.arc(X(px), Y(1.57), 0.035*s, 0.2*Math.PI, 0.8*Math.PI); ctx.stroke();
+    // right arm (raised)
+    limb([[px+0.17,1.40],[px+0.42,1.70],[tubeX+0.01,1.99]], 0.075, shirt);
+    limb([[px+0.42,1.70],[tubeX+0.01,1.99]], 0.065, skin);
+
+    // ---- tube, cord, clip, washers ----
+    const gapNow = GAP0 + S.R - S.L;                 // marker distance below tube bottom
+    const markY = tubeBot - gapNow;
+    const hookTop = markY - 0.17;
+    const stackH = S.n*0.0055;
+    const clipBot = hookTop - 0.03 - stackH - 0.012;
+    ctx.strokeStyle = '#7a6a4f'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(X(tubeX), Y(tubeBot)); ctx.lineTo(X(tubeX), Y(hookTop)); ctx.stroke();
+    // paper clip
+    ctx.strokeStyle = '#555'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(X(tubeX), Y(hookTop)); ctx.lineTo(X(tubeX), Y(clipBot));
+    ctx.lineTo(X(tubeX+0.018), Y(clipBot)); ctx.lineTo(X(tubeX+0.018), Y(clipBot+0.012)); ctx.stroke();
+    // washers
+    for (let i = 0; i < S.n; i++){
+      const wy = clipBot + 0.004 + i*0.0055;
+      ctx.fillStyle = '#a9b1ba'; ctx.strokeStyle = '#4b5563'; ctx.lineWidth = 0.8;
+      ctx.beginPath(); ctx.ellipse(X(tubeX), Y(wy), 0.028*s, Math.max(1.2, 0.0035*s), 0, 0, TAU); ctx.fill(); ctx.stroke();
+    }
+    // cord-stopper (alligator clip)
+    ctx.fillStyle = '#1f1f1f';
+    ctx.fillRect(X(tubeX) - 1, Y(markY) - Math.max(2, 0.006*s), Math.max(6, 0.035*s), Math.max(4, 0.012*s));
+    // tube
+    ctx.fillStyle = '#c9d3db'; ctx.strokeStyle = '#6b7783'; ctx.lineWidth = 1;
+    ctx.fillRect(X(tubeX-0.011), Y(tubeTop), 0.022*s, TUBE_LEN*s);
+    ctx.strokeRect(X(tubeX-0.011), Y(tubeTop), 0.022*s, TUBE_LEN*s);
+    ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.fillRect(X(tubeX-0.007), Y(tubeTop-0.01), 0.004*s, (TUBE_LEN-0.02)*s);
+    // hand gripping tube
+    ctx.fillStyle = skin; ctx.beginPath(); ctx.ellipse(X(tubeX), Y(2.035), 0.042*s, 0.05*s, 0, 0, TAU); ctx.fill();
+    ctx.strokeStyle = '#b98a62'; ctx.lineWidth = 1;
+    for (let i = -1; i <= 1; i++){ ctx.beginPath(); ctx.moveTo(X(tubeX-0.03), Y(2.035 + i*0.02)); ctx.lineTo(X(tubeX+0.03), Y(2.035 + i*0.02)); ctx.stroke(); }
+
+    if (S.whirling) whirlLayer(true);
+    else {
+      ctx.fillStyle = '#202020'; ctx.beginPath();
+      ctx.moveTo(X(tubeX-0.02), Y(tubeTop+0.008)); ctx.lineTo(X(tubeX+0.02), Y(tubeTop+0.008));
+      ctx.lineTo(X(tubeX+0.026), Y(tubeTop+0.045)); ctx.lineTo(X(tubeX-0.026), Y(tubeTop+0.045)); ctx.closePath(); ctx.fill();
+    }
+
+    // labels
+    ctx.font = `600 ${fs}px system-ui,sans-serif`; ctx.fillStyle = '#1f2328'; ctx.textBaseline = 'top';
+    ctx.fillText(`Radius setup: ${(S.R*100).toFixed(2)} cm  (Data Table #${S.R > 0.45 ? 2 : 1})`, 12, 10);
+    ctx.font = `${fs}px system-ui,sans-serif`; ctx.fillStyle = '#5b6470';
+    ctx.fillText(`Hanging washers: ${S.n}`, 12, 12 + fs*1.3);
+
+    drawInset(tubeX, tubeBot, gapNow, fs);
+  }
+
+  function drawInset(tubeX, tubeBot, gap, fs){
+    const iw = Math.round(W*0.27), ih = Math.round(H*0.46), ix = W - iw - 12, iy = 12;
+    const head = fs + 12, foot = fs + 14;
+    ctx.save();
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = '#1f2328'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(ix, iy, iw, ih, 8); else ctx.rect(ix, iy, iw, ih);
+    ctx.fill(); ctx.stroke(); ctx.clip();
+    ctx.fillStyle = '#1f2328'; ctx.fillRect(ix, iy, iw, head);
+    ctx.fillStyle = '#fff'; ctx.font = `600 ${fs-1}px system-ui,sans-serif`; ctx.textBaseline = 'middle';
+    ctx.fillText('Close-up: bottom of tube', ix + 8, iy + head/2);
+
+    const zTop = tubeBot + 0.010, zBot = tubeBot - 0.060;
+    const zs = (ih - head - foot)/(zTop - zBot);
+    const zx = ix + iw*0.55;
+    const ZY = y => iy + head + (zTop - y)*zs, ZX = x => zx + (x - tubeX)*zs;
+
+    // tolerance band
+    const ok = S.whirling && !S.touch && Math.abs(S.L - S.R) <= TOL;
+    ctx.fillStyle = ok ? 'rgba(30,122,60,.14)' : 'rgba(30,122,60,.07)';
+    ctx.fillRect(ix + 1, ZY(tubeBot - (GAP0 - TOL)), iw - 2, (2*TOL)*zs);
+    // target line
+    ctx.setLineDash([5,4]); ctx.strokeStyle = '#1e7a3c'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(ix + 34, ZY(tubeBot - GAP0)); ctx.lineTo(ix + iw - 4, ZY(tubeBot - GAP0)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#1e7a3c'; ctx.font = `600 ${fs-2}px system-ui,sans-serif`; ctx.textBaseline = 'bottom';
+    ctx.textAlign = 'right'; ctx.fillText('target 2 cm', ix + iw - 6, ZY(tubeBot - GAP0) - 3); ctx.textAlign = 'left';
+
+    // ruler
+    const rx = ix + 30;
+    ctx.strokeStyle = '#1f2328'; ctx.fillStyle = '#1f2328'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(rx, ZY(tubeBot)); ctx.lineTo(rx, ZY(zBot)); ctx.stroke();
+    ctx.font = `${fs-2}px system-ui,sans-serif`; ctx.textBaseline = 'middle'; ctx.textAlign = 'right';
+    for (let mm = 0; mm <= 60; mm++){
+      const y = ZY(tubeBot - mm/1000), len = mm % 10 === 0 ? 10 : (mm % 5 === 0 ? 7 : 4);
+      if (zs*0.001 < 2.2 && mm % 5 !== 0) continue;
+      ctx.beginPath(); ctx.moveTo(rx, y); ctx.lineTo(rx + len, y); ctx.stroke();
+      if (mm % 10 === 0) ctx.fillText(String(mm/10), rx - 3, y);
+    }
+    ctx.textAlign = 'left';
+    ctx.fillText('cm', ix + 6, ZY(zBot) - 2);
+
+    // tube end
+    ctx.fillStyle = '#c9d3db'; ctx.strokeStyle = '#6b7783'; ctx.lineWidth = 1.5;
+    ctx.fillRect(ZX(tubeX - 0.011), iy + head - 2, 0.022*zs, ZY(tubeBot) - (iy + head - 2));
+    ctx.strokeRect(ZX(tubeX - 0.011), iy + head - 2, 0.022*zs, ZY(tubeBot) - (iy + head - 2));
+    ctx.fillStyle = '#5b6470'; ctx.fillRect(ZX(tubeX - 0.011), ZY(tubeBot) - 3, 0.022*zs, 3);
+    // cord
+    ctx.strokeStyle = '#7a6a4f'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(zx, ZY(tubeBot)); ctx.lineTo(zx, iy + ih); ctx.stroke();
+
+    // alligator clip
+    if (gap <= 0.058){
+      const my = ZY(tubeBot - gap), cl = Math.min(0.012*zs, iw*0.22), ch = Math.max(7, Math.min(0.0045*zs, 14));
+      ctx.fillStyle = '#1f1f1f';
+      ctx.beginPath();
+      ctx.moveTo(zx - 3, my - ch/2); ctx.lineTo(zx + cl*0.55, my - ch/2 - 2); ctx.lineTo(zx + cl, my - ch*0.9);
+      ctx.lineTo(zx + cl, my + ch*0.9); ctx.lineTo(zx + cl*0.55, my + ch/2 + 2); ctx.lineTo(zx - 3, my + ch/2); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 1;
+      for (let i = 0; i < 3; i++){ const tx = zx + i*4; ctx.beginPath(); ctx.moveTo(tx, my - ch/2 + 1); ctx.lineTo(tx + 2, my); ctx.lineTo(tx, my + ch/2 - 1); ctx.stroke(); }
+      ctx.strokeStyle = S.touch ? '#b42318' : '#1f2328'; ctx.lineWidth = 1;
+      ctx.setLineDash([2,3]); ctx.beginPath(); ctx.moveTo(rx + 12, my); ctx.lineTo(zx - 4, my); ctx.stroke(); ctx.setLineDash([]);
+    } else {
+      const ay = iy + ih - foot - 4;
+      ctx.fillStyle = '#9a5700'; ctx.beginPath(); ctx.moveTo(zx - 7, ay - 12); ctx.lineTo(zx + 7, ay - 12); ctx.lineTo(zx, ay); ctx.closePath(); ctx.fill();
+      ctx.font = `600 ${fs-2}px system-ui,sans-serif`; ctx.textBaseline = 'bottom';
+      ctx.fillText('clip is lower', zx + 10, ay);
+    }
+
+    // footer reading
+    ctx.fillStyle = '#f0f1f3'; ctx.fillRect(ix, iy + ih - foot, iw, foot);
+    ctx.fillStyle = S.touch ? '#b42318' : '#1f2328';
+    ctx.font = `700 ${fs}px system-ui,sans-serif`; ctx.textBaseline = 'middle';
+    const gtxt = S.touch ? 'Clip touching tube!' : `Gap ≈ ${(Math.max(0,gap)*100).toFixed(1)} cm`;
+    ctx.fillText(gtxt, ix + 8, iy + ih - foot/2);
+    ctx.restore();
+  }
+
+  // ---------- UI updates ----------
+  let lastStatus = '';
+  function setStatus(cls, text){
+    const key = cls + text;
+    if (key === lastStatus) return;
+    lastStatus = key;
+    $('status').className = 'status ' + cls;
+    $('statusText').textContent = text;
+  }
+  function updateUI(now){
+    // status
+    if (!S.whirling) setStatus('idle', 'Not whirling. Click “Start whirling,” then adjust the whirl rate.');
+    else if (S.touch) setStatus('bad', 'Cord-stopper is touching the tube — whirl slower.');
+    else if (S.L < S.R - TOL) setStatus('warn', 'Gap too big: the radius is too small. Whirl faster.');
+    else if (S.L > S.R + TOL) setStatus('warn', 'Gap too small: the radius is too big. Whirl a little slower.');
+    else setStatus('good', `Steady — radius ≈ ${(S.R*100).toFixed(2)} cm. Ready to time 30 revolutions.`);
+    // stopwatch
+    const el = S.sw.running ? (now - S.sw.t0)/1000 : S.sw.elapsed;
+    $('swDisp').textContent = (Math.floor(el*100)/100).toFixed(2);
+    // rev counter
+    let revs = 0;
+    if (S.sw.running) revs = Math.floor((S.phi - S.sw.phi0)/TAU);
+    else if (S.sw.elapsed > 0) revs = Math.floor(S.sw.revs + 1e-9);
+    $('revCount').textContent = $('showRevs').checked ? String(Math.max(0, revs)) : '—';
+  }
+
+  function frame(){
+    const now = performance.now();
+    step(now); draw(); updateUI(now);
+    requestAnimationFrame(frame);
+  }
+
+  // ---------- controls ----------
+  function setRate(v){
+    S.rate = Math.min(6.5, Math.max(0.8, v));
+    rateEl.value = S.rate.toFixed(3);
+  }
+  rateEl.addEventListener('input', () => { S.rate = parseFloat(rateEl.value); });
+  document.querySelectorAll('.rate button[data-d]').forEach(b => b.addEventListener('click', () => setRate(S.rate + parseFloat(b.dataset.d))));
+
+  function refreshSetup(){
+    document.querySelectorAll('#radiusSeg button').forEach(b => { b.classList.toggle('on', Math.abs(parseFloat(b.dataset.r) - S.R) < 1e-6); b.disabled = S.whirling; });
+    document.querySelectorAll('#washerSeg button').forEach(b => { b.classList.toggle('on', parseInt(b.dataset.n,10) === S.n); b.disabled = S.whirling; });
+    $('setupMsg').textContent = S.whirling ? 'Stop whirling to change the setup.' : '';
+    $('whirlBtn').textContent = S.whirling ? 'Stop whirling' : 'Start whirling';
+    if (S.balance === 'washers') showBalance();
+  }
+  document.querySelectorAll('#radiusSeg button').forEach(b => b.addEventListener('click', () => { S.R = parseFloat(b.dataset.r); refreshSetup(); }));
+  document.querySelectorAll('#washerSeg button').forEach(b => b.addEventListener('click', () => { S.n = parseInt(b.dataset.n,10); refreshSetup(); }));
+  $('whirlBtn').addEventListener('click', () => {
+    S.whirling = !S.whirling;
+    if (S.whirling && S.balance === 'washers'){ S.balance = null; showBalance(); }
+    refreshSetup();
+  });
+
+  function showBalance(){
+    if (S.balance === 'stopper'){ $('lcd').textContent = M_STOPPER.toFixed(5); $('panItem').textContent = 'On the pan: rubber stopper.'; }
+    else if (S.balance === 'washers'){ $('lcd').textContent = hangingMass(S.n).toFixed(5); $('panItem').textContent = `On the pan: ${S.n} washers.`; }
+    else { $('lcd').textContent = '0.00000'; $('panItem').textContent = 'Pan is empty.'; }
+  }
+  $('massStopper').addEventListener('click', () => { S.balance = 'stopper'; showBalance(); });
+  $('massWashers').addEventListener('click', () => {
+    if (S.whirling){ $('panItem').textContent = 'Stop whirling before you take the washers off.'; return; }
+    S.balance = 'washers'; showBalance();
+  });
+
+  // stopwatch
+  function swToggle(){
+    const now = performance.now();
+    step(now);
+    if (!S.sw.running){
+      Object.assign(S.sw, { running:true, t0:now, elapsed:0, phi0:S.phi, revs:0, n:S.n, R:S.R, bad:false, touched:false });
+      $('swStart').textContent = 'Stop';
+      $('recMsg').className = 'msg'; $('recMsg').textContent = 'Timing… stop at 30 revolutions.';
+    } else {
+      S.sw.running = false;
+      S.sw.elapsed = (now - S.sw.t0)/1000;
+      S.sw.revs = (S.phi - S.sw.phi0)/TAU;
+      $('swStart').textContent = 'Start';
+      $('recMsg').className = 'msg'; $('recMsg').textContent = 'Stopped. Click “Record trial” to save it, or Reset to try again.';
+    }
+  }
+  function swReset(){
+    Object.assign(S.sw, { running:false, elapsed:0, revs:0, bad:false, touched:false });
+    $('swStart').textContent = 'Start';
+  }
+  $('swStart').addEventListener('click', swToggle);
+  $('swReset').addEventListener('click', () => { swReset(); $('recMsg').className='msg'; $('recMsg').textContent = 'Time 30 revolutions, stop the stopwatch, then record.'; });
+  $('tickSound').addEventListener('change', e => {
+    if (e.target.checked && !actx){ try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch(err){} }
+    if (actx && actx.state === 'suspended') actx.resume();
+  });
+
+  // record
+  $('recordBtn').addEventListener('click', () => {
+    const m = $('recMsg');
+    if (S.sw.running){ m.className = 'msg err'; m.textContent = 'Stop the stopwatch first.'; return; }
+    if (!(S.sw.elapsed > 0)){ m.className = 'msg err'; m.textContent = 'Time 30 revolutions first.'; return; }
+    const notes = [];
+    if (Math.abs(S.sw.revs - 30) > 0.5) notes.push(`stopped at ${S.sw.revs.toFixed(1)} rev, not 30`);
+    if (S.sw.touched) notes.push('clip touched tube');
+    else if (S.sw.bad) notes.push('radius not steady');
+    const entry = {
+      id: Date.now(), R: S.sw.R, n: S.sw.n,
+      mass: hangingMass(S.sw.n).toFixed(5),
+      time: (Math.floor(S.sw.elapsed*100)/100).toFixed(2),
+      notes
+    };
+    saved.log.push(entry); save(); renderLog(); swReset();
+    if (notes.length){ m.className = 'msg err'; m.textContent = `Recorded, but flagged (${notes.join('; ')}). Try that trial again.`; }
+    else { m.className = 'msg ok'; m.textContent = `Recorded: ${entry.n} washers, ${entry.time} s for 30 revolutions ✓`; }
+  });
+
+  // ---------- data log ----------
+  function rowsFor(R){
+    return saved.log.filter(e => Math.abs(e.R - R) < 1e-6).sort((a,b) => a.n - b.n || a.id - b.id);
+  }
+  function renderLog(){
+    [[0.30,'t1'],[0.60,'t2']].forEach(([R,id]) => {
+      const tb = document.querySelector(`#${id} tbody`);
+      tb.textContent = '';
+      const rows = rowsFor(R);
+      if (!rows.length){
+        const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 6; td.className = 'empty'; td.textContent = 'No trials recorded yet.';
+        return;
+      }
+      rows.forEach((e,i) => {
+        const tr = tb.insertRow();
+        [String(i+1), String(e.n), e.mass, e.time].forEach(v => { tr.insertCell().textContent = v; });
+        const c = tr.insertCell();
+        if (e.notes.length){ c.className = 'chk flag'; c.textContent = '⚠ ' + e.notes.join('; '); }
+        else { c.className = 'chk good'; c.textContent = '✓ good'; }
+        const d = tr.insertCell(); d.className = 'no-print';
+        const b = document.createElement('button'); b.className = 'del'; b.textContent = '✕'; b.title = 'Delete this trial'; b.setAttribute('aria-label','Delete this trial');
+        b.addEventListener('click', () => { saved.log = saved.log.filter(x => x.id !== e.id); save(); renderLog(); });
+        d.appendChild(b);
+      });
+    });
+  }
+
+  function dataText(){
+    const lines = ['Centripetal Force Lab — Simulation Data'];
+    lines.push('Name(s): ' + (saved.name || ''));
+    lines.push('Rubber stopper mass (ms) [kg]\t' + M_STOPPER.toFixed(5));
+    [[0.30,'#1','0.3000'],[0.60,'#2','0.6000']].forEach(([R,t,rs]) => {
+      lines.push('');
+      lines.push(`Data Table ${t}\tRadius (R) [m]\t${rs}`);
+      lines.push('Trial\t# of washers\tHanging mass (washers) [kg]\tTime for 30 revolutions [s]\tCheck');
+      rowsFor(R).forEach((e,i) => lines.push([i+1, e.n, e.mass, e.time, e.notes.length ? 'FLAG: ' + e.notes.join('; ') : 'good'].join('\t')));
+    });
+    return lines.join('\n');
+  }
+  $('copyBtn').addEventListener('click', async () => {
+    const txt = dataText(), btn = $('copyBtn');
+    let ok = false;
+    try { await navigator.clipboard.writeText(txt); ok = true; }
+    catch(e){
+      const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { ok = document.execCommand('copy'); } catch(err){}
+      ta.remove();
+    }
+    btn.textContent = ok ? 'Copied ✓' : 'Copy failed'; setTimeout(() => { btn.textContent = 'Copy data'; }, 1800);
+  });
+  $('printBtn').addEventListener('click', () => {
+    const meta = $('printMeta');
+    meta.textContent = `Printed ${new Date().toLocaleString()}  ·  Rubber stopper mass = 0.01450 kg  ·  g = 9.80000 m/s²`;
+    window.print();
+  });
+  $('clearBtn').addEventListener('click', () => {
+    if (!saved.log.length) return;
+    if (confirm('Delete ALL recorded trials? This cannot be undone.')){ saved.log = []; save(); renderLog(); }
+  });
+
+  // name
+  const nameEl = $('studentName');
+  nameEl.value = saved.name;
+  nameEl.addEventListener('input', () => { saved.name = nameEl.value; save(); });
+
+  // keyboard
+  document.addEventListener('keydown', e => {
+    const t = e.target, tag = (t.tagName || '').toLowerCase();
+    if (tag === 'input' && (t.type === 'text' || t.type === 'range')) return;
+    if (e.key === ' ' || e.code === 'Space'){
+      e.preventDefault(); if (tag === 'button') t.blur();
+      if (!e.repeat) swToggle();
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight'){
+      e.preventDefault();
+      const d = (e.shiftKey ? 0.05 : 0.005) * (e.key === 'ArrowLeft' ? -1 : 1);
+      setRate(S.rate + d);
+    }
+  });
+
+  setRate(2.0);
+  refreshSetup(); showBalance(); renderLog();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
