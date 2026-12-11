@@ -1,0 +1,1221 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Work, Power, and Energy: An Interactive Tutorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ffffff; --ink:#000000; --muted:#474747; --accent:#E87722; --accent-text:#9c4808;
+  --tint:#fde9d7; --dot:#cdcdcd; --panel:#f4f4f4;
+  --sans:"Atkinson Hyperlegible", Verdana, "Segoe UI", sans-serif;
+  --math:"STIX Two Text", "Cambria Math", Cambria, "Times New Roman", serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top, 0px);
+  padding-bottom:env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#17181a; --ink:#f0f0f0; --muted:#b9b9b9; --accent:#f08d3e; --accent-text:#f6a866;
+    --tint:#3d2814; --dot:#3a3c40; --panel:#222427; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#17181a; --ink:#f0f0f0; --muted:#b9b9b9; --accent:#f08d3e; --accent-text:#f6a866;
+  --tint:#3d2814; --dot:#3a3c40; --panel:#222427; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top, 0px);scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.55}
+main{max-width:48rem;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-family:var(--math);font-weight:600;font-size:clamp(2rem,6vw,2.9rem);line-height:1.1;margin:.2rem 0 .6rem;letter-spacing:-.01em}
+h2{font-family:var(--math);font-weight:600;font-size:1.7rem;line-height:1.2;margin:3.2rem 0 .75rem;padding-top:1rem;border-top:3px solid var(--ink)}
+h3{font-size:1.1rem;margin:1.7rem 0 .5rem}
+p{margin:.6rem 0}
+a{color:var(--accent-text);text-underline-offset:3px}
+.course{color:var(--muted);margin:0;font-size:.95rem}
+.lede{font-size:1.15rem;max-width:38rem}
+var{font-family:var(--math);font-style:italic;font-size:1.08em}
+sub{font-size:.68em;line-height:0}
+.m{font-family:var(--math);font-size:1.08em;white-space:nowrap}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .2em;line-height:1.25}
+.frac>span:first-child{border-bottom:1.6px solid currentColor;padding:0 .25em}
+.frac>span:last-child{padding:0 .25em}
+
+/* Hero */
+.hero{margin:1.6rem 0 1rem;display:grid;grid-template-columns:1fr 1fr;font-family:var(--math)}
+.hero div{text-align:center;padding:.4rem .5rem}
+.hero .hx,.hero .hy{font-style:italic;font-weight:600;font-size:clamp(2.2rem,8vw,3.4rem);line-height:1;color:var(--accent-text);border-bottom:5px solid var(--accent);padding-bottom:.6rem}
+.hero .hx,.hero .bx{border-right:5px solid var(--accent)}
+.hero .bx,.hero .by{font-size:clamp(1.4rem,4.6vw,2rem);padding:1.1rem .5rem 1.4rem}
+
+/* Table of contents */
+.toc{border:2px solid var(--ink);border-radius:8px;padding:.8rem 1.1rem;margin:1.5rem 0}
+.toc p{margin:0 0 .3rem;font-weight:700}
+.toc ol{margin:0;padding-left:1.4rem;columns:2;column-gap:2rem}
+.toc li{margin:.15rem 0;break-inside:avoid}
+
+/* Cards */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin:1rem 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+.card{border:2px solid var(--ink);border-radius:8px;padding:.9rem 1rem}
+.card h3{margin:0 0 .35rem}
+.card p{margin:.3rem 0;font-size:.98rem}
+.law{border-left:5px solid var(--accent);background:var(--panel);padding:.8rem 1rem;margin:1rem 0}
+.law p{margin:.3rem 0}
+
+/* Method */
+ol.method{padding-left:0;list-style:none;counter-reset:m;margin:1rem 0}
+ol.method li{counter-increment:m;position:relative;padding:.45rem 0 .45rem 2.8rem;border-bottom:1px solid var(--dot)}
+ol.method li::before{content:counter(m);position:absolute;left:0;top:.4rem;width:2rem;height:2rem;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.95rem}
+
+/* Diagrams */
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0;align-items:end}
+figure{margin:0}
+figcaption{font-size:.85rem;color:var(--muted);text-align:center;margin-top:.2rem}
+svg.dia{width:100%;height:auto;display:block;color:var(--ink);overflow:visible}
+svg.dia .s{stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+svg.dia .thin{stroke-width:1.6}
+svg.dia .dash{stroke-dasharray:6 5}
+svg.dia .ref{stroke-dasharray:5 5;stroke-width:1.5}
+svg.dia .fp{fill:var(--paper)}
+svg.dia .fpan{fill:var(--panel)}
+svg.dia .fi{fill:currentColor}
+svg.dia text{fill:currentColor;font-family:var(--math);font-size:16px}
+svg.dia text.lab{font-family:var(--sans);font-size:14px}
+svg.dia .it{font-style:italic}
+.wide{max-width:420px;margin:0 auto}
+
+.problem{border:2px solid var(--ink);border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+.problem p{margin:.2rem 0}
+.forces{border:2px dashed var(--ink);border-radius:8px;padding:.7rem 1rem;margin:1rem 0}
+.forces p{margin:.15rem 0}
+.forces .ttl{font-weight:700;margin-bottom:.3rem}
+
+/* T-chart */
+.tchart{position:relative;display:grid;grid-template-columns:1fr 1fr;margin:1.2rem 0 .6rem;padding:.6rem 0 1rem;border-radius:8px;
+  background-color:var(--paper);background-image:radial-gradient(var(--dot) 1.1px, transparent 1.4px);background-size:22px 22px}
+.tchart .th{text-align:center;font-family:var(--math);font-style:italic;font-weight:600;font-size:1.9rem;line-height:1;color:var(--accent-text);padding-bottom:.45rem;border-bottom:3px solid var(--accent)}
+.tchart .th.sm{font-size:1.35rem;padding-top:.3rem}
+.tchart .th.word{font-family:var(--sans);font-style:normal;font-size:1.15rem;padding-top:.5rem}
+.tchart .th.x,.tchart .col.x{border-right:3px solid var(--accent)}
+.tchart .col{display:flex;flex-direction:column;align-items:center;gap:.4rem;padding:.8rem clamp(.3rem,2vw,1rem) 0;min-width:0}
+.ln{position:relative;margin:0;padding:.2rem .5rem;border-radius:5px;text-align:center;font-family:var(--math);font-size:clamp(1rem,2.7vw,1.2rem);line-height:1.5;transition:background-color .25s}
+.ln.hid{visibility:hidden}
+.ln.now{background:var(--tint)}
+.ln.ans{border:2.5px solid var(--ink);font-weight:600;padding:.3rem .8rem;margin-top:.2rem}
+.ln.hint{font-family:var(--sans);font-size:.82rem;line-height:1.35;color:var(--muted);border:1.5px dashed var(--muted);max-width:15rem}
+.ln .tag{display:block;width:fit-content;margin:0 auto;font-family:var(--sans);font-size:.75rem;color:var(--accent-text);line-height:1.2}
+.carry{font-weight:600;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:4px}
+svg.arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+svg.arrows path{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round}
+
+.narr{border-left:5px solid var(--accent);background:var(--panel);padding:.7rem 1rem;min-height:4.6rem;margin:.4rem 0 .7rem}
+.ctrl,.pctrl,.seg{display:flex;flex-wrap:wrap;gap:.5rem}
+button{font:inherit;font-size:.95rem;font-weight:700;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:6px;padding:.45rem .95rem;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#000}
+button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.print-notes,.print-only{display:none}
+
+/* Explorers */
+.lab-box{border:3px solid var(--ink);border-radius:10px;padding:1rem;margin:1.4rem 0}
+.lab-box>h3{margin-top:0}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.6rem 1.2rem;margin:.7rem 0}
+.controls label{display:flex;flex-direction:column;font-size:.92rem;font-weight:700;gap:.2rem}
+.controls output{font-family:var(--math);font-weight:400;font-size:1.05rem}
+input[type="range"]{width:100%;accent-color:var(--accent)}
+select{font:inherit;font-size:.95rem;padding:.3rem;border:2px solid var(--ink);border-radius:6px;background:var(--paper);color:var(--ink)}
+.readout{background:var(--panel);border-radius:8px;padding:.7rem 1rem;margin-top:.6rem}
+.readout p{margin:.2rem 0}
+.big{font-family:var(--math);font-size:1.6rem;font-weight:600}
+.verdict{font-weight:700;border-top:1.5px solid var(--dot);padding-top:.4rem;margin-top:.4rem}
+
+/* Sorter + MCQ */
+.sort-item{border-bottom:1px solid var(--dot);padding:.8rem 0}
+.sort-item p.q{margin:0 0 .5rem;font-weight:700}
+.sort-item .seg button{font-size:.88rem;padding:.35rem .7rem}
+.sort-item button.right{background:var(--ink);color:var(--paper)}
+.sort-item button.wrong{border-style:dashed;text-decoration:line-through}
+.fb{margin:.45rem 0 0;font-size:.95rem;min-height:1.2em}
+.score{font-weight:700;margin-top:.6rem}
+
+/* Mistakes */
+.mistakes{margin:1rem 0;padding:0;list-style:none}
+.mistakes li{padding:.5rem 0 .5rem 1rem;border-left:3px solid var(--ink);margin:.6rem 0}
+.mistakes strong{display:block}
+
+/* Video */
+.video{display:flex;gap:1rem;align-items:center;border:2px solid var(--ink);border-radius:8px;padding:.8rem 1rem;margin:1.2rem 0}
+.video .play{flex:none;width:3rem;height:3rem;border-radius:50%;background:var(--accent);display:grid;place-items:center}
+.video .play::after{content:"";border-left:14px solid #000;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.video p{margin:.15rem 0}
+
+/* Practice */
+.prob{border-top:2px solid var(--ink);padding:1rem 0 .6rem}
+.prob h3{margin:0 0 .3rem;display:flex;flex-wrap:wrap;gap:.3rem .8rem;align-items:baseline}
+.ptype{font-weight:400;font-size:.85rem;color:var(--muted);border:1.5px solid var(--muted);border-radius:4px;padding:0 .4rem}
+.answers{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin:.6rem 0}
+.answers label{font-family:var(--math);font-size:1.1rem;display:flex;align-items:center;gap:.35rem}
+.answers input{font:inherit;font-family:var(--sans);font-size:1rem;width:6.5rem;padding:.3rem .45rem;border:2px solid var(--ink);border-radius:6px;background:var(--paper);color:var(--ink)}
+.answers input.ok{border-width:3px;background:var(--tint)}
+.answers input.no{border-style:dashed}
+.psol{border:2px solid var(--ink);border-radius:8px;padding:.6rem 1rem;margin:.6rem 0}
+.psol ol{margin:.3rem 0;padding:0}
+.psol svg.sol-fbd.two{max-width:600px}
+.psol svg.sol-fbd{max-width:420px;margin:.5rem auto .3rem}
+.psol li{margin:.25rem 0}
+.work .fbd-box{border:2px dashed var(--muted);border-radius:8px;min-height:2in;padding:.4rem .7rem;font-size:.85rem;color:var(--muted);margin:.5rem 0}
+.tchart.blank{min-height:2.6in}
+
+@media (max-width:640px){
+  .pair,.figs,.trio{grid-template-columns:1fr}
+  .toc ol{columns:1}
+}
+@media (prefers-reduced-motion: reduce){ .ln{transition:none} }
+
+@media print{
+  :root, :root:not([data-theme="light"]), :root[data-theme="dark"]{
+    --paper:#fff; --ink:#000; --muted:#333; --accent:#000; --accent-text:#000; --tint:transparent; --dot:transparent; --panel:#fff; color-scheme:light;
+  }
+  @page{margin:.6in}
+  html{scroll-behavior:auto}
+  body{font-size:11pt;line-height:1.45}
+  main{max-width:none;padding:0}
+  h1{font-size:24pt}
+  h2{font-size:16pt;margin-top:1rem}
+  .hero{margin:.6rem 0}
+  .hero .hx,.hero .hy{font-size:28pt;border-bottom-width:3px}
+  .hero .hx,.hero .bx{border-right-width:3px}
+  .hero .bx,.hero .by{font-size:17pt;padding:.6rem}
+  .ctrl,.narr,svg.arrows,.noprint,.pctrl,.answers,.fb,.psol{display:none !important}
+  .ln.hid{visibility:visible !important}
+  .ln[data-s]::after{content:attr(data-s);position:absolute;top:-.45em;right:-.9em;font:700 7pt var(--sans);border:1px solid #000;border-radius:50%;width:1.5em;height:1.5em;display:grid;place-items:center;background:#fff}
+  .ln.ans{border-width:2pt}
+  .tchart .th{border-bottom-width:2pt}
+  .tchart .th.x,.tchart .col.x{border-right-width:2pt}
+  .print-notes{display:block;font-size:9.5pt;margin:.3rem 0 0;padding-left:1.4rem;columns:2;column-gap:1.4rem}
+  .print-notes li{break-inside:avoid;margin-bottom:.2rem}
+  .print-only{display:block}
+  .video a::after{content:" (" attr(href) ")";font-size:8pt;word-break:break-all}
+  .module{break-before:page}
+  .prob{break-inside:avoid;break-before:page}
+  #practice .prob:first-of-type{break-before:auto}
+  #key{break-before:page}
+  #key .keyitem{break-inside:avoid;margin-bottom:.3in}
+  #key .psol{display:block !important;border:none;padding:0;break-inside:avoid}
+  #key .psol svg.sol-fbd{max-width:3in}
+  #key .psol svg.sol-fbd.two{max-width:4.8in}
+  .figs,.problem,.tchart,.trio,.pair,.forces,.law{break-inside:avoid}
+  .law{border-left-width:3pt}
+}
+
+.sqrt{white-space:nowrap}
+.sqrt>span{display:inline-block;vertical-align:middle;border-top:1.5px solid currentColor;padding:2px .12em 0;margin-left:.05em;line-height:1.3}
+sup{font-size:.68em;line-height:0}
+table.data{border-collapse:collapse;width:100%;font-family:var(--math);font-size:1rem;margin:.6rem 0}
+table.data th,table.data td{border:1.5px solid var(--ink);padding:.3rem .5rem;text-align:center}
+table.data th{font-family:var(--sans);font-size:.88rem}
+.wrapx{overflow-x:auto}
+.calc{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0}
+.calc input{font:inherit;width:6rem;padding:.3rem .45rem;border:2px solid var(--ink);border-radius:6px;background:var(--paper);color:var(--ink)}
+.vq svg{max-width:300px;margin:0 auto;display:block}
+.hero-note{font-size:.92rem;color:var(--muted);text-align:center;margin-top:-.4rem}
+.fig-center{max-width:420px;margin:0 auto}
+[hidden]{display:none !important}
+@media print{ .hero-note{color:#000} h2,h3{break-after:avoid} #method{break-before:page} }
+
+.sqrt{white-space:nowrap}
+.sqrt>span{display:inline-block;vertical-align:middle;border-top:1.5px solid currentColor;padding:2px .12em 0;margin-left:.05em;line-height:1.3}
+sup{font-size:.68em;line-height:0}
+.hero-note{font-size:.92rem;color:var(--muted);text-align:center;margin-top:-.2rem}
+[hidden]{display:none !important}
+.lolfig{margin:1rem auto;max-width:620px}
+.lol-eq{text-align:center;margin:.15rem 0;white-space:normal}
+.lolfig.sol{max-width:520px}
+.hero-lol{margin-top:1.4rem}
+svg.lol .bar{fill:var(--accent);stroke:var(--ink);stroke-width:1.5}
+svg.lol .grid{stroke:var(--dot);stroke-width:1}
+svg.lol .axis{stroke:var(--ink);stroke-width:2.5}
+svg.lol .anat{fill:var(--accent-text);font-family:var(--sans);font-size:13px}
+svg.lol .anat-l{stroke:var(--accent-text);stroke-width:1.2;fill:none}
+fieldset.checks{border:none;padding:0;margin:.5rem 0;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center}
+fieldset.checks legend{font-weight:700;float:left;margin-right:.6rem;padding:0}
+fieldset.checks label{display:flex;align-items:center;gap:.35rem;font-size:.95rem}
+fieldset.checks input{width:1.15rem;height:1.15rem;accent-color:var(--accent)}
+.bld-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.6rem;margin:.8rem 0}
+.bld-grid .grp{border:2px solid var(--ink);border-radius:8px;padding:.5rem .6rem}
+.bld-grid .grp h4{margin:0 0 .3rem;font-size:.92rem}
+.stp{display:flex;align-items:center;justify-content:space-between;gap:.3rem;margin:.25rem 0;font-family:var(--math)}
+.stp button{padding:.1rem .55rem;font-size:1rem;line-height:1.2}
+.stp output{min-width:1.6rem;text-align:center;font-weight:600}
+@media print{ .hero-note{color:#000} h2,h3{break-after:avoid} svg.lol .bar{fill:#bbb;stroke:#000} .lolfig{break-inside:avoid} }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;color:var(--ink)" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+    <marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+    <marker id="ahc" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/></marker>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="currentColor" stroke-width="1.4"/></pattern>
+  </defs>
+</svg>
+<main>
+
+<header>
+  <p class="course">AP Physics 1, Work, Energy, and Power</p>
+  <h1>Following the energy: work, power, and energy</h1>
+  <p class="lede">Energy is a bookkeeping tool. Choose a system, count the energy it holds at the start, add or subtract any work that crosses its boundary, and you know what it holds at the end.</p>
+  <div class="lolfig hero-lol" data-lol='{"i": {"Ug": 4}, "f": {"K": 3, "Eth": 1}, "sys": ["skater", "ramp", "Earth"], "eq": true}'></div>
+  <p class="hero-note">An LOL energy bar chart for a skater rolling down a ramp, counted in blocks. Four blocks of <var>U</var><sub>g</sub> at the top become three blocks of <var>K</var> and one block of thermal energy.</p>
+  <p>We use <span class="m"><var>g</var> = 10 m/s²</span>, sin 37° ≈ 0.6, and cos 37° ≈ 0.8 so most numbers come out whole.</p>
+  <nav class="toc noprint" aria-label="Lessons">
+    <p>Lessons</p>
+    <ol>
+      <li><a href="#energy">What is energy?</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#kinetic">Kinetic energy and the work–energy theorem</a></li>
+      <li><a href="#potential">Potential energy</a></li>
+      <li><a href="#power">Power</a></li>
+      <li><a href="#systems">Systems</a></li>
+      <li><a href="#lol">LOL energy bar charts</a></li>
+      <li><a href="#conservation">Conservation of energy</a></li>
+      <li><a href="#mistakes">Common mistakes</a></li>
+      <li><a href="#practice">Practice</a></li>
+    </ol>
+  </nav>
+</header>
+<section id="energy">
+  <h2>1. What is energy?</h2>
+  <p>Physicist Richard Feynman described energy with a story. A child has 28 indestructible blocks. Every evening his mother counts them, and there are always 28, as long as she remembers to check under the rug, inside the toy box, and outside the open window. Sometimes a friend visits and leaves a few behind, and the count goes up.</p>
+  <p>Energy works the same way. It has many forms, each with its own formula. Add them all up and the total stays the same, unless some energy enters or leaves through the boundary you drew. Feynman’s punchline: there are no real “blocks.” Energy is a number we calculate, and the remarkable fact is that the number never changes.</p>
+  <div class="trio">
+    <div class="card"><h3>Kinetic energy</h3><p>Energy of motion.</p><p class="m"><var>K</var> = ½<var>mv</var>²</p></div>
+    <div class="card"><h3>Potential energy</h3><p>Energy stored in the arrangement of a system: height in a gravitational field, or a stretched or compressed spring.</p><p class="m"><var>U</var><sub>g</sub> = <var>mgh</var>, &nbsp;<var>U</var><sub>s</sub> = ½<var>kx</var>²</p></div>
+    <div class="card"><h3>Internal (thermal) energy</h3><p>Energy of the random motion of particles. Friction turns organized motion into thermal energy.</p><p class="m">Δ<var>E</var><sub>th</sub></p></div>
+  </div>
+  <div class="law"><p><strong>Units:</strong> every form of energy, and work, is measured in joules. 1 J = 1 N·m. Energy is a <strong>scalar</strong>: it has no direction, so it can’t point left or right, though it can be positive or negative.</p></div>
+</section>
+<section id="work" class="module">
+  <h2>2. Work</h2>
+  <p><strong>Work</strong> is how a force moves energy into or out of an object or system. A force does work when it acts while the object moves, and only the part of the force along the motion counts.</p>
+  <div class="pair">
+    <div><svg class="dia" viewBox="0 0 340 200" style="max-width:340px;margin:0 auto" role="img" aria-label="A box pulled by a force F at angle theta above the horizontal moves a distance d to the right."><rect x="20" y="150" width="300" height="10" fill="url(#hatch)"/><line class="s thin" x1="20" y1="150" x2="320" y2="150"/><rect class="s fp" x="120" y="104" width="70" height="46"/><line class="s" x1="190.0" y1="127.0" x2="262.0" y2="73.0" marker-end="url(#ah)"/><line class="s ref" x1="190" y1="127" x2="262" y2="127"/><path class="s thin" d="M224,127 A34,34 0 0 0 217,106"/><text x="230.0" y="121.0" text-anchor="start" font-size="15" class="it">θ</text><text x="266.0" y="68.0" text-anchor="start" font-size="14"><tspan class="it">F</tspan></text><line class="s thin" x1="155.0" y1="172.0" x2="255.0" y2="172.0" marker-end="url(#ah)"/><text x="205.0" y="192.0" text-anchor="middle" font-size="14"><tspan class="it">d</tspan></text></svg></div>
+    <div class="card"><h3>Work done by a constant force</h3><p class="m" style="font-size:1.25rem"><var>W</var> = <var>Fd</var> cos θ</p><p>θ is the angle between the force and the displacement. <var>F</var> cos θ is the part of the force along the motion.</p></div>
+  </div>
+  <div class="trio">
+    <div class="card"><h3>Positive work</h3><p>Force has a part <em>along</em> the motion (0° ≤ θ &lt; 90°). Energy goes <strong>in</strong>.</p><p>You pushing a cart forward.</p></div>
+    <div class="card"><h3>Zero work</h3><p>Force is <em>perpendicular</em> to the motion (θ = 90°), or the object doesn’t move.</p><p>Normal force on a sliding box. Holding a box still.</p></div>
+    <div class="card"><h3>Negative work</h3><p>Force has a part <em>against</em> the motion (90° &lt; θ ≤ 180°). Energy goes <strong>out</strong>.</p><p>Friction on a sliding box.</p></div>
+  </div>
+  <div class="law"><p><strong>Work done by gravity depends only on the change in height:</strong> <span class="m"><var>W</var><sub>g</sub> = −<var>mg</var>Δ<var>h</var></span>. Lifting a box straight up 2 m or sliding it up a 6 m ramp to the same height, gravity does the same work. A force whose work doesn’t depend on the path is a <strong>conservative force</strong> (gravity, springs). Friction is <strong>nonconservative</strong>: a longer path means more negative work.</p></div>
+  <h3>When the force changes: area under the graph</h3>
+  <p>If the force changes as the object moves, <strong>work is the area under the force–position graph</strong>. For a spring, <var>F</var> = <var>kx</var> is a straight line, and the triangle under it has area ½<var>kx</var>², which is exactly the spring’s stored energy.</p>
+
+  <div class="lab-box noprint">
+    <h3>Positive, negative, or zero?</h3>
+    <div id="sort-work"></div>
+    <p class="score" id="sort-work-score" aria-live="polite"></p>
+  </div>
+
+  <div class="lab-box noprint">
+    <h3>Work explorer</h3>
+    <p>A 10 kg box is pulled from rest across a floor. Change the pull, its angle, the friction, and the distance, and watch the work done by each force.</p>
+    <div class="controls">
+      <label>Pulling force <output id="wk-F-out"></output><input type="range" id="wk-F" min="0" max="150" step="5" value="100"></label>
+      <label>Angle above horizontal <output id="wk-t-out"></output><input type="range" id="wk-t" min="0" max="80" step="1" value="37"></label>
+      <label>Coefficient of friction μ <output id="wk-u-out"></output><input type="range" id="wk-u" min="0" max="0.8" step="0.05" value="0.4"></label>
+      <label>Distance <output id="wk-d-out"></output><input type="range" id="wk-d" min="1" max="10" step="1" value="5"></label>
+    </div>
+    <div class="pair" style="align-items:center">
+      <svg class="dia" id="wk-fbd" viewBox="0 0 320 250" role="img" aria-label="Free-body diagram of the box"></svg>
+      <svg class="dia" id="wk-bars" viewBox="0 0 320 240" role="img" aria-label="Bar chart of the work done by each force"></svg>
+    </div>
+    <div class="readout" id="wk-read" aria-live="polite"></div>
+  </div>
+</section>
+<section id="kinetic" class="module">
+  <h2>3. Kinetic energy and the work–energy theorem</h2>
+  <p>Push on a cart and it speeds up. Combine Newton’s second law with kinematics and the result is one of the most useful ideas in physics:</p>
+  <div class="law"><p class="m" style="font-size:1.25rem;text-align:center"><var>W</var><sub>net</sub> = Δ<var>K</var> = ½<var>mv</var><sub>f</sub>² − ½<var>mv</var><sub>i</sub>²</p><p><strong>The work–energy theorem:</strong> the net work done on an object (the total work by all forces) equals its change in kinetic energy.</p></div>
+  <div class="pair">
+    <div class="card"><h3>Speed counts twice</h3><p>Because <var>v</var> is squared, doubling the speed makes <var>K</var> four times as large. A car at 60 mph needs about four times the stopping distance of the same car at 30 mph.</p></div>
+    <div class="card"><h3>Direction doesn’t matter</h3><p><var>K</var> uses speed, not velocity. A 2 kg ball going 3 m/s east and the same ball going 3 m/s west both have 9 J.</p></div>
+  </div>
+  <div data-stepper="w1"><h3>Worked example: work by each force</h3><div class="problem"><p>A 10 kg box starts from rest. A rope pulls it 5 m across a floor with a 100 N force at 37° above the horizontal. The coefficient of kinetic friction is 0.4. Find the work done by each force, the net work, and the box’s final speed.</p></div>
+  <figure><svg class="dia" viewBox="0 45 400 225" style="max-width:400px;margin:0 auto" role="img" aria-label="Free-body diagram of the 10 kilogram box: applied force 100 N at 37 degrees above horizontal, split into dashed components 80 N to the right and 60 N up; normal force 40 N up; weight 100 N down; kinetic friction 16 N to the left; acceleration to the right."><rect class="s fp" x="145" y="105" width="50" height="50"/><text x="170.0" y="135.0" text-anchor="middle" font-size="12" class="lab">10 kg</text><line class="s" x1="195.0" y1="130.0" x2="275.0" y2="70.0" marker-end="url(#ah)"/><text x="280.0" y="64.0" text-anchor="start" font-size="14"><tspan class="it">F</tspan><tspan dy="4" font-size="10">A</tspan><tspan dy="-4"> = 100 N</tspan></text><line class="s dash thin" x1="195.0" y1="130.0" x2="275.0" y2="130.0" marker-end="url(#ah)"/><text x="236.0" y="150.0" text-anchor="middle" font-size="13"><tspan class="it">F</tspan><tspan dy="4" font-size="10">Ax</tspan><tspan dy="-4"> = 80 N</tspan></text><line class="s dash thin" x1="275.0" y1="130.0" x2="275.0" y2="72.0" marker-end="url(#ah)"/><text x="283.0" y="104.0" text-anchor="start" font-size="13"><tspan class="it">F</tspan><tspan dy="4" font-size="10">Ay</tspan><tspan dy="-4"> = 60 N</tspan></text><path class="s thin" d="M225,130 A30,30 0 0 0 219,112"/><text x="230.0" y="122.0" text-anchor="start" font-size="12">37°</text><line class="s" x1="170.0" y1="105.0" x2="170.0" y2="65.0" marker-end="url(#ah)"/><text x="162.0" y="70.0" text-anchor="end" font-size="14"><tspan class="it">F</tspan><tspan dy="4" font-size="10">N</tspan><tspan dy="-4"> = 40 N</tspan></text><line class="s" x1="170.0" y1="155.0" x2="170.0" y2="255.0" marker-end="url(#ah)"/><text x="178.0" y="250.0" text-anchor="start" font-size="14"><tspan class="it">F</tspan><tspan dy="4" font-size="10">g</tspan><tspan dy="-4"> = 100 N</tspan></text><line class="s" x1="145.0" y1="130.0" x2="129.0" y2="130.0" marker-end="url(#ah)"/><text x="124.0" y="122.0" text-anchor="end" font-size="14"><tspan class="it">F</tspan><tspan dy="4" font-size="10">f</tspan><tspan dy="-4"> = 16 N</tspan></text><line class="s thin" x1="40.0" y1="230.0" x2="100.0" y2="230.0" marker-end="url(#ah)"/><text x="70.0" y="222.0" text-anchor="middle" font-size="14"><tspan class="it">a</tspan></text></svg><figcaption>Free-body diagram of the box. Arrow lengths are drawn to scale; the dashed arrows are the parts of the rope’s pull.</figcaption></figure>
+  <div class="lolfig " data-lol='{"i": {}, "f": {"K": 320}, "W": [{"v": 400, "n": "rope"}, {"v": -80, "n": "friction"}], "sys": ["box"], "unit": "J"}'></div>
+  <div class="tchart"><div class="th x sm">Work by each force</div><div class="th y sm">Net work → speed</div><div class="col x"><p class="ln" data-s="1"><var>W</var> = <var>Fd</var> cos θ</p><p class="ln" data-s="2"><var>W</var><sub>rope</sub> = 100(5)(0.8)</p><p class="ln ans" data-s="3" id="w1-wr"><var>W</var><sub>rope</sub> = 400 J</p><p class="ln" data-s="4"><var>W</var><sub>g</sub> = <var>W</var><sub>N</sub> = 0 &nbsp;(θ = 90°)</p><p class="ln" data-s="5"><var>F</var><sub>N</sub> = 100 − 100(0.6) = 40 N</p><p class="ln" data-s="6"><var>F</var><sub>f</sub> = μ<var>F</var><sub>N</sub> = 0.4(40) = 16 N</p><p class="ln" data-s="7"><var>W</var><sub>f</sub> = 16(5) cos 180°</p><p class="ln ans" data-s="8" id="w1-wf"><var>W</var><sub>f</sub> = −80 J</p></div><div class="col y"><p class="ln" data-s="9"><var>W</var><sub>net</sub> = Σ<var>W</var></p><p class="ln" data-s="10"><var>W</var><sub>net</sub> = <span class="carry" data-from="w1-wr">400</span> + (<span class="carry" data-from="w1-wf">−80</span>)<span class="tag">carried from the work column</span></p><p class="ln" data-s="11"><var>W</var><sub>net</sub> = 320 J</p><p class="ln" data-s="12"><var>W</var><sub>net</sub> = Δ<var>K</var> = ½<var>mv</var>² − 0</p><p class="ln" data-s="13">320 = ½(10)<var>v</var>²</p><p class="ln ans" data-s="14"><var>v</var> = 8 m/s</p></div><svg class="arrows" aria-hidden="true"></svg></div><div class="narr" aria-live="polite"></div><div class="ctrl"><button type="button" data-act="prev">Previous</button><button type="button" class="primary" data-act="next">Next step</button><button type="button" data-act="all">Show all</button><button type="button" data-act="reset">Start over</button></div><ol class="print-notes"></ol></div>
+</section>
+<section id="potential">
+  <h2>4. Potential energy</h2>
+  <p>Potential energy is energy stored in the <em>arrangement</em> of a system. It always belongs to a pair of interacting objects, never to one object alone. That will matter a lot when we choose systems.</p>
+  <div class="trio">
+    <div class="card"><h3>Gravitational</h3><p class="m"><var>U</var><sub>g</sub> = <var>mgh</var></p><p>Belongs to the object–Earth system. You choose where <var>h</var> = 0; only changes in <var>U</var><sub>g</sub> matter.</p></div>
+    <div class="card"><h3>Spring (elastic)</h3><p class="m"><var>U</var><sub>s</sub> = ½<var>kx</var>²</p><p>Belongs to the spring. <var>x</var> is the stretch or compression from the spring’s natural length.</p></div>
+    <div class="card"><h3>Far from Earth</h3><p class="m"><var>U</var><sub>g</sub> = −<span class="frac"><span><var>G</var><var>m</var><sub>1</sub><var>m</var><sub>2</sub></span><span><var>r</var></span></span></p><p>When the distance changes a lot (satellites, planets), <var>g</var> isn’t constant. <var>U</var><sub>g</sub> = 0 at infinite separation, so it’s negative everywhere else.</p></div>
+  </div>
+  <div class="law"><p><strong>Potential energy is stored work.</strong> Lifting a 2 kg book 1.5 m takes <span class="m"><var>mgh</var> = 30 J</span> of work, and the book–Earth system stores those 30 J as <var>U</var><sub>g</sub>. Let go and gravity gives them back as kinetic energy.</p></div>
+</section>
+<section id="power" class="module">
+  <h2>5. Power</h2>
+  <p><strong>Power</strong> is how fast work is done, or how fast energy is transferred. Two people can climb the same stairs and do the same work; the faster one is more powerful.</p>
+  <div class="pair">
+    <div class="card"><h3>Average power</h3><p class="m" style="font-size:1.2rem"><var>P</var> = <span class="frac"><span><var>W</var></span><span>Δ<var>t</var></span></span> = <span class="frac"><span>Δ<var>E</var></span><span>Δ<var>t</var></span></span></p><p>Units: watts. 1 W = 1 J/s. One horsepower = 746 W.</p></div>
+    <div class="card"><h3>Instantaneous power</h3><p class="m" style="font-size:1.2rem"><var>P</var> = <var>Fv</var> cos θ</p><p>Use this for power at one moment. For a force along the motion, <var>P</var> = <var>Fv</var>.</p></div>
+  </div>
+  <div data-stepper="w2"><h3>Worked example: power from gravity</h3><div class="problem"><p>A 4 kg melon is dropped from rest from a height of 5 m. What average power does gravity deliver during the fall? What power does gravity deliver just after release, and just before the melon hits the ground?</p></div>
+  <div class="tchart"><div class="th x sm">Average power</div><div class="th y sm">Instantaneous power</div><div class="col x"><p class="ln" data-s="1"><var>P</var> = <span class="frac"><span><var>W</var></span><span>Δ<var>t</var></span></span></p><p class="ln" data-s="2"><var>W</var><sub>g</sub> = <var>mgh</var> = 4(10)(5) = 200 J</p><p class="ln" data-s="3">Δ<var>y</var> = ½<var>g</var><var>t</var>² → 5 = 5<var>t</var>²</p><p class="ln" data-s="4">Δ<var>t</var> = 1 s</p><p class="ln" data-s="5"><var>P</var><sub>avg</sub> = <span class="frac"><span>200</span><span>1</span></span></p><p class="ln ans" data-s="6"><var>P</var><sub>avg</sub> = 200 W</p></div><div class="col y"><p class="ln" data-s="7"><var>P</var> = <var>Fv</var></p><p class="ln" data-s="8">Just after release: <var>v</var> = 0, so <var>P</var> = 0</p><p class="ln" data-s="9">Just before impact: ½<var>mv</var>² = <var>mgh</var></p><p class="ln" data-s="10"><var>v</var> = <span class="sqrt">√<span>2(10)(5)</span></span> = 10 m/s</p><p class="ln" data-s="11"><var>P</var> = 40(10)</p><p class="ln ans" data-s="12"><var>P</var> = 400 W</p></div><svg class="arrows" aria-hidden="true"></svg></div><div class="narr" aria-live="polite"></div><div class="ctrl"><button type="button" data-act="prev">Previous</button><button type="button" class="primary" data-act="next">Next step</button><button type="button" data-act="all">Show all</button><button type="button" data-act="reset">Start over</button></div><ol class="print-notes"></ol></div>
+</section>
+<section id="systems" class="module">
+  <h2>6. Systems</h2>
+  <p>Before you can count energy, you have to decide <strong>what you’re counting</strong>. A <strong>system</strong> is the object or group of objects you choose to study. Everything else is the <strong>surroundings</strong>. Draw an imaginary boundary around your system.</p>
+  <div class="law"><p><strong>Think of a married couple, Jack and Jill.</strong> Each has a personal bank account, and they share a house and a car. If you count only Jack’s money, Jack paying Jill $50 is a loss. If you count Jack + Jill as one system, that $50 is an <strong>internal transfer</strong> and their total doesn’t change. Only <strong>external transfers</strong> (paychecks in, bills out) change the total. Energy works exactly the same way.</p></div>
+  <div class="pair">
+    <div class="card"><h3>Internal force</h3><p>Both objects in the interaction are inside the system. It moves energy <em>between forms inside</em> the system (<var>K</var> ↔ <var>U</var> ↔ <var>E</var><sub>th</sub>). The total doesn’t change.</p></div>
+    <div class="card"><h3>External force</h3><p>The other object is outside the system. If it does work, that work crosses the boundary: <span class="m"><var>W</var><sub>ext</sub> &gt; 0</span> adds energy and <span class="m"><var>W</var><sub>ext</sub> &lt; 0</span> removes it.</p></div>
+  </div>
+  <div class="law">
+    <p class="m" style="font-size:1.2rem;text-align:center">Δ<var>E</var><sub>system</sub> = <var>W</var><sub>ext</sub></p>
+    <p><strong>Closed</strong> system: no net external work, so the total energy stays constant. <strong>Open</strong> system: external work changes the total energy. Whether a system is open or closed depends on how <em>you</em> define it.</p>
+  </div>
+  <h3>Rules of thumb for choosing a system</h3>
+  <ul class="mistakes">
+    <li><strong>Single object:</strong> every force on it is external, including gravity. A lone object has no potential energy; gravity does work on it instead.</li>
+    <li><strong>Object + Earth:</strong> gravity is internal, so the system stores <var>U</var><sub>g</sub>. Every other force (pushes, tension, friction) is external.</li>
+    <li><strong>Object + spring:</strong> the spring force is internal, so the system stores <var>U</var><sub>s</sub>.</li>
+    <li><strong>Friction:</strong> unless you include the <em>surface</em> (or the air), friction is external and does negative work. Including Earth does <em>not</em> include the surface. Include the surface and friction becomes internal, turning <var>K</var> into thermal energy instead.</li>
+  </ul>
+
+  <div class="lab-box noprint">
+    <h3>System explorer</h3>
+    <p>Pick a situation, then choose which objects are inside your system. Watch which forces cross the boundary and what happens to the system’s total energy.</p>
+    <div class="seg" id="sys-sc" role="group" aria-label="Situation"></div>
+    <p id="sys-desc" style="margin:.6rem 0 .2rem"></p>
+    <fieldset class="checks" id="sys-objs"><legend>Inside the system:</legend></fieldset>
+    <svg class="dia" id="sys-svg" viewBox="0 0 520 190" style="max-width:560px;margin:.4rem auto" role="img" aria-label="Objects with the system boundary drawn around the chosen ones"></svg>
+    <div class="readout" id="sys-read" aria-live="polite"></div>
+  </div>
+
+  <div class="lab-box noprint">
+    <h3>Check yourself: what happens to the system’s total energy?</h3>
+    <div id="sort-sys"></div>
+    <p class="score" id="sort-sys-score" aria-live="polite"></p>
+  </div>
+</section>
+<section id="lol" class="module">
+  <h2>7. LOL energy bar charts</h2>
+  <p>An <strong>LOL diagram</strong> is an energy bar chart for a chosen system. Its name comes from its shape: a bar chart (L), a circle (O), and another bar chart (L). It shows where the energy is at the start, what crosses the system boundary, and where the energy is at the end.</p>
+  
+  <div class="lolfig" id="lol-anatomy" data-lol='{"i": {"Us": 3, "K": 1}, "f": {"K": 2, "Ug": 2, "Eth": 1}, "W": [{"v": 1, "n": "person"}], "sys": ["cart", "track", "spring", "Earth"], "anat": true}'></div>
+  <div class="trio">
+    <div class="card"><h3>L: Initial bars</h3><p>How much <var>K</var>, <var>U</var><sub>g</sub>, and <var>U</var><sub>s</sub> the system holds at the start.</p></div>
+    <div class="card"><h3>O: The system</h3><p>List the objects inside. Arrows show work crossing the boundary: in (positive) or out (negative).</p></div>
+    <div class="card"><h3>L: Final bars</h3><p>Energy at the end, including any thermal energy Δ<var>E</var><sub>th</sub> made by friction <em>inside</em> the system.</p></div>
+  </div>
+  <div class="law"><p class="m" style="font-size:1.15rem;text-align:center;white-space:normal"><var>K</var><sub>i</sub> + <var>U</var><sub>g,i</sub> + <var>U</var><sub>s,i</sub> + <var>W</var><sub>ext</sub> = <var>K</var><sub>f</sub> + <var>U</var><sub>g,f</sub> + <var>U</var><sub>s,f</sub> + Δ<var>E</var><sub>th</sub></p><p>The LOL chart <em>is</em> this equation drawn with blocks. Every bar becomes a term. A blank column becomes a term you cross out.</p></div>
+  <h3>How to draw one</h3>
+  <ol class="method">
+    <li><strong>Sketch the situation</strong> at the initial and final moments, and choose your zero height.</li>
+    <li><strong>Choose the system</strong> and list its objects in the circle. Include Earth if you want <var>U</var><sub>g</sub> bars; include the spring if you want <var>U</var><sub>s</sub> bars.</li>
+    <li><strong>Draw the initial bars.</strong> Use whole blocks so they’re easy to count. Mark an × on the axis for any form that is zero.</li>
+    <li><strong>Draw any work crossing the boundary</strong> as an arrow into or out of the circle.</li>
+    <li><strong>Draw the final bars</strong> so that initial blocks + work blocks = final blocks.</li>
+    <li><strong>Write the energy equation</strong> from the chart: one term per bar or arrow.</li>
+  </ol>
+
+  <div class="lab-box noprint">
+    <h3>LOL explorer: same event, different systems</h3>
+    <p>Pick an event. Then move objects in and out of the system and watch the chart change. The physics doesn’t change; only the bookkeeping does.</p>
+    <div class="seg" id="lol-sc" role="group" aria-label="Event"></div>
+    <p id="lol-desc" style="margin:.6rem 0 .2rem"></p>
+    <fieldset class="checks" id="lol-opts"><legend>Options:</legend></fieldset>
+    <div id="lol-out"></div>
+    <div class="readout" id="lol-read" aria-live="polite"></div>
+  </div>
+
+  <div class="lab-box noprint">
+    <h3>LOL builder: your turn</h3>
+    <p>Read the situation and build the LOL chart yourself with the + and − buttons. Then press <strong>Check</strong>.</p>
+    <div class="seg" id="bld-tasks" role="group" aria-label="Task"></div>
+    <div class="problem" id="bld-task"></div>
+    <div class="bld-grid" id="bld-grid"></div>
+    <div id="bld-out"></div>
+    <div class="ctrl"><button type="button" class="primary" id="bld-check">Check</button><button type="button" id="bld-clear">Clear</button><button type="button" id="bld-show">Show answer</button></div>
+    <p class="fb" id="bld-fb" aria-live="polite"></p>
+  </div>
+</section>
+<section id="conservation" class="module">
+  <h2>8. Conservation of energy</h2>
+  <div class="law"><p><strong>Energy is never created or destroyed.</strong> It changes form inside a system, or it crosses the system’s boundary as work. Every energy problem starts from the same equation:</p><p class="m" style="font-size:1.15rem;text-align:center"><var>E</var><sub>i</sub> + <var>W</var><sub>ext</sub> = <var>E</var><sub>f</sub></p><p>If only conservative forces act inside the system and no external work is done, mechanical energy (<var>K</var> + <var>U</var>) is constant.</p></div>
+  <h3>The method</h3>
+  <ol class="method">
+    <li><strong>Choose the system</strong> and the initial and final moments. Choose zero height.</li>
+    <li><strong>Draw the LOL chart.</strong></li>
+    <li><strong>Write the full energy equation</strong> and cross out every zero term.</li>
+    <li><strong>Plug in and solve.</strong> If a side calculation is needed (a friction force, a height), do it in the other column and carry it across.</li>
+  </ol>
+  <div data-stepper="w3"><h3>Worked example: spring and ramp</h3><div class="problem"><p>A 2 kg block is pressed against a spring (k = 800 N/m), compressing it 0.5 m. When released, the block slides along a frictionless floor and up a frictionless ramp. How high does it rise? How fast is it moving when it is 3.2 m above the floor?</p></div>
+  <svg class="dia" viewBox="0 0 400 235" style="max-width:400px;margin:0 auto" role="img" aria-label="A 2 kilogram block pressed against a spring of constant 800 newtons per meter, compressed 0.5 meters, in front of a frictionless ramp."><rect x="10" y="200" width="380" height="8" fill="url(#hatch)"/><line class="s thin" x1="10" y1="200" x2="390" y2="200"/><rect x="10" y="150" width="10" height="50" fill="url(#hatch)"/><polyline class="s" fill="none" points="20,175 30,160 40,190 50,160 60,190 70,160 80,175"/><rect class="s fp" x="80" y="158" width="34" height="34"/><text x="97.0" y="180.0" text-anchor="middle" font-size="11" class="lab">2 kg</text><path class="s fpan thin" d="M210,200 L380,200 L380,72 Z"/><line class="s ref" x1="390" y1="200" x2="390" y2="72"/><text x="380.0" y="60.0" text-anchor="middle" font-size="14"><tspan class="it">h</tspan><tspan> = ?</tspan></text><text x="50.0" y="145.0" text-anchor="middle" font-size="13"><tspan class="it">x</tspan><tspan> = 0.5 m</tspan></text><text x="150.0" y="140.0" text-anchor="start" font-size="13"><tspan class="it">k</tspan><tspan> = 800 N/m</tspan></text><text x="300.0" y="225.0" text-anchor="middle" font-size="12" class="lab">frictionless</text></svg>
+  <div class="lolfig " data-lol='{"i": {"Us": 100}, "f": {"Ug": 100}, "sys": ["block", "spring", "Earth"], "unit": "J"}'></div>
+  <div class="tchart"><div class="th x sm">Highest point</div><div class="th y sm">At 3.2 m high</div><div class="col x"><p class="ln" data-s="1"><var>K</var><sub>i</sub> + <var>U</var><sub>i</sub> + <var>W</var><sub>ext</sub> = <var>K</var><sub>f</sub> + <var>U</var><sub>f</sub> + Δ<var>E</var><sub>th</sub></p><p class="ln" data-s="2"><var>U</var><sub>s,i</sub> = <var>U</var><sub>g,f</sub></p><p class="ln" data-s="3"><var>U</var><sub>s,i</sub> = ½<var>kx</var>² = ½(800)(0.5)²</p><p class="ln ans" data-s="4" id="w3-us"><var>U</var><sub>s,i</sub> = 100 J</p><p class="ln" data-s="5">100 = <var>mgh</var> = 2(10)<var>h</var></p><p class="ln ans" data-s="6"><var>h</var> = 5 m</p></div><div class="col y"><p class="ln" data-s="7"><var>U</var><sub>s,i</sub> = <var>U</var><sub>g,f</sub> + <var>K</var><sub>f</sub></p><p class="ln" data-s="8"><span class="carry" data-from="w3-us">100</span> = 2(10)(3.2) + ½(2)<var>v</var>²<span class="tag"><var>U</var><sub>s,i</sub> carried across</span></p><p class="ln" data-s="9">100 = 64 + <var>v</var>²</p><p class="ln ans" data-s="10"><var>v</var> = 6 m/s</p></div><svg class="arrows" aria-hidden="true"></svg></div><div class="narr" aria-live="polite"></div><div class="ctrl"><button type="button" data-act="prev">Previous</button><button type="button" class="primary" data-act="next">Next step</button><button type="button" data-act="all">Show all</button><button type="button" data-act="reset">Start over</button></div><ol class="print-notes"></ol></div>
+  <div data-stepper="w4"><h3>Worked example: one event, two systems</h3><div class="problem"><p>A 50 kg skier starts from rest at the top of a 20 m hill and reaches the bottom at 16 m/s. Analyze the trip twice: once with the snow outside the system, and once with the snow inside.</p></div>
+  <figure><div class="lolfig " data-lol='{"i": {"Ug": 10000}, "f": {"K": 6400}, "W": [{"v": -3600, "n": "friction"}], "sys": ["skier", "Earth"], "unit": "J"}'></div><figcaption>System 1, skier + Earth: friction’s work leaves the system</figcaption></figure><figure><div class="lolfig " data-lol='{"i": {"Ug": 10000}, "f": {"K": 6400, "Eth": 3600}, "sys": ["skier", "snow", "Earth"], "unit": "J"}'></div><figcaption>System 2, skier + Earth + snow: the energy stays as thermal energy</figcaption></figure>
+  <div class="tchart"><div class="th x sm">Snow outside the system</div><div class="th y sm">Snow inside the system</div><div class="col x"><p class="ln" data-s="1"><var>K</var><sub>i</sub> + <var>U</var><sub>i</sub> + <var>W</var><sub>ext</sub> = <var>K</var><sub>f</sub> + <var>U</var><sub>f</sub> + Δ<var>E</var><sub>th</sub></p><p class="ln" data-s="2"><var>U</var><sub>g,i</sub> + <var>W</var><sub>f</sub> = <var>K</var><sub>f</sub></p><p class="ln" data-s="3"><var>W</var><sub>f</sub> = <var>K</var><sub>f</sub> − <var>U</var><sub>g,i</sub></p><p class="ln" data-s="4"><var>W</var><sub>f</sub> = ½(50)(16)² − 50(10)(20)</p><p class="ln" data-s="5"><var>W</var><sub>f</sub> = 6400 − 10 000</p><p class="ln ans" data-s="6" id="w4-wf"><var>W</var><sub>f</sub> = −3600 J</p></div><div class="col y"><p class="ln" data-s="7"><var>K</var><sub>i</sub> + <var>U</var><sub>i</sub> + <var>W</var><sub>ext</sub> = <var>K</var><sub>f</sub> + <var>U</var><sub>f</sub> + Δ<var>E</var><sub>th</sub></p><p class="ln" data-s="8"><var>U</var><sub>g,i</sub> = <var>K</var><sub>f</sub> + Δ<var>E</var><sub>th</sub></p><p class="ln" data-s="9">Δ<var>E</var><sub>th</sub> = −<var>W</var><sub>f</sub> = −(<span class="carry" data-from="w4-wf">−3600</span>)<span class="tag">same energy, different bookkeeping</span></p><p class="ln ans" data-s="10">Δ<var>E</var><sub>th</sub> = +3600 J</p></div><svg class="arrows" aria-hidden="true"></svg></div><div class="narr" aria-live="polite"></div><div class="ctrl"><button type="button" data-act="prev">Previous</button><button type="button" class="primary" data-act="next">Next step</button><button type="button" data-act="all">Show all</button><button type="button" data-act="reset">Start over</button></div><ol class="print-notes"></ol></div>
+
+  <div class="lab-box noprint">
+    <h3>Energy track explorer</h3>
+    <p>Release a cart on the track and watch the live energy bars for the cart + track + Earth system. Add friction and watch thermal energy appear while the total stays the same.</p>
+    <div class="seg" id="trk-shape" role="group" aria-label="Track shape"></div>
+    <div class="controls">
+      <label>Release height <output id="trk-h-out"></output><input type="range" id="trk-h" min="1" max="5" step="0.1" value="4"></label>
+      <label>Friction μ <output id="trk-u-out"></output><input type="range" id="trk-u" min="0" max="0.3" step="0.01" value="0"></label>
+      <label>Mass <output id="trk-m-out"></output><input type="range" id="trk-m" min="10" max="100" step="10" value="50"></label>
+    </div>
+    <svg class="dia" id="trk-svg" viewBox="0 0 600 280" role="img" aria-label="Track with a moving cart and live energy bars"></svg>
+    <div class="ctrl" style="margin-top:.4rem"><button type="button" class="primary" id="trk-go">Release</button><button type="button" id="trk-reset">Reset</button></div>
+    <div class="readout" id="trk-read" aria-live="polite"></div>
+  </div>
+</section>
+<section id="mistakes">
+  <h2>9. Common mistakes</h2>
+  <ul class="mistakes">
+    <li><strong>Giving a single object potential energy.</strong> <var>U</var><sub>g</sub> belongs to the object–Earth system. If Earth isn’t in your system, gravity does work instead.</li>
+    <li><strong>Counting gravity twice.</strong> Use <var>U</var><sub>g</sub> (Earth inside) <em>or</em> the work done by gravity (Earth outside), never both.</li>
+    <li><strong>Calling friction’s energy “lost.”</strong> It isn’t destroyed. It leaves the system as negative work, or it stays inside as thermal energy if the surface is in the system.</li>
+    <li><strong>Forgetting the angle in <var>W</var> = <var>Fd</var> cos θ.</strong> Only the part of the force along the motion does work. A perpendicular force does none.</li>
+    <li><strong>Treating work as a vector.</strong> Work and energy are scalars. A negative sign means energy left, not that something points left.</li>
+    <li><strong>Assuming <var>K</var> doubles when speed doubles.</strong> It quadruples.</li>
+    <li><strong>Using <var>x</var> as the spring’s length.</strong> <var>x</var> is the change from its natural length.</li>
+    <li><strong>Confusing power with energy.</strong> Power is energy per second. A 100 W bulb uses 100 J every second.</li>
+  </ul>
+</section><section id="practice" class="module"><h2>10. Practice</h2><p>Use <var>g</var> = 10 m/s², sin 37° ≈ 0.6, and cos 37° ≈ 0.8. Type your answer and press <strong>Check</strong>. Answers within 2% are accepted. Negative answers need the minus sign.</p>
+  <div class="prob" data-hint="Use W = Fd cos θ. The normal force is perpendicular to the motion.">
+    <h3>Practice 1 <span class="ptype">Work</span></h3>
+    <p>A student pulls a wagon 10 m across level ground with a force of 50 N directed 37° above the horizontal. How much work does the student’s pull do on the wagon? How much work does the normal force do?</p>
+    
+    <div class="answers"><label><var>W</var><sub>pull</sub> = <input type="number" step="any" inputmode="decimal" data-ans="400" aria-label="work by the pull"> J</label><label><var>W</var><sub>N</sub> = <input type="number" step="any" inputmode="decimal" data-ans="0" aria-label="work by the normal force"> J</label></div>
+    <div class="pctrl"><button type="button" class="primary check">Check</button><button type="button" class="showsol" aria-expanded="false">Show solution</button></div>
+    <p class="fb" aria-live="polite"></p>
+    <div class="psol" hidden data-stepper="p1"><svg class="dia sol-fbd" viewBox="0 0 340 200" role="img" aria-label="Wagon pulled by a 50 newton force at 37 degrees for 10 meters."><rect x="20" y="150" width="300" height="10" fill="url(#hatch)"/><line class="s thin" x1="20" y1="150" x2="320" y2="150"/><rect class="s fp" x="120" y="104" width="70" height="46"/><line class="s" x1="190.0" y1="127.0" x2="262.0" y2="73.0" marker-end="url(#ah)"/><line class="s ref" x1="190" y1="127" x2="262" y2="127"/><path class="s thin" d="M224,127 A34,34 0 0 0 217,106"/><text x="230.0" y="121.0" text-anchor="start" font-size="15" class="it">37°</text><text x="266.0" y="68.0" text-anchor="start" font-size="14"><tspan class="it">F</tspan><tspan> = 50 N</tspan></text><line class="s thin" x1="155.0" y1="172.0" x2="255.0" y2="172.0" marker-end="url(#ah)"/><text x="205.0" y="192.0" text-anchor="middle" font-size="14"><tspan class="it">d</tspan></text></svg><div class="tchart"><div class="th x sm">Work by the pull</div><div class="th y sm">Work by the normal force</div><div class="col x"><p class="ln" data-s="1"><var>W</var> = <var>Fd</var> cos θ</p><p class="ln" data-s="2"><var>W</var> = 50(10) cos 37°</p><p class="ln" data-s="3"><var>W</var> = 50(10)(0.8)</p><p class="ln ans" data-s="4"><var>W</var> = 400 J</p></div><div class="col y"><p class="ln" data-s="5"><var>F</var><sub>N</sub> ⊥ motion, θ = 90°</p><p class="ln" data-s="6"><var>W</var><sub>N</sub> = <var>F</var><sub>N</sub><var>d</var> cos 90°</p><p class="ln ans" data-s="7"><var>W</var><sub>N</sub> = 0 J</p></div><svg class="arrows" aria-hidden="true"></svg></div><div class="narr" aria-live="polite"></div><div class="ctrl"><button type="button" data-act="prev">Previous</button><button type="button" class="primary" data-act="next">Next step</button><button type="button" data-act="all">Show all</button><button type="button" data-act="reset">Start over</button></div><ol class="print-notes"></ol></div>
+    <div class="work print-only"><div class="fbd-box">LOL energy bar chart or diagram</div><div class="tchart blank"><div class="th x sm">Work by the pull</div><div class="th y sm">Work by the normal force</div><div class="col x"><p class="ln">&nbsp;</p></div><div class="col y"><p class="ln">&nbsp;</p></div></div></div>
+  </div>
+  <div class="prob" data-hint="All of the car’s kinetic energy is removed by friction’s negative work: ½mv² = F_f·d.">
+    <h3>Practice 2 <span class="ptype">Work–energy theorem</span></h3>
+    <p>A 1000 kg car moving at 20 m/s brakes to a stop. The friction force from the road is 8000 N. How far does the car skid?</p>
+    
+    <div class="answers"><label><var>d</var> = <input type="number" step="any" inputmode="decimal" data-ans="25" aria-label="stopping distance"> m</label></div>
+    <div class="pctrl"><button type="button" class="primary check">Check</button><button type="button" class="showsol" aria-expanded="false">Show solution</button></div>
+    <p class="fb" aria-live="polite"></p>
+    <div class="psol" hidden data-stepper="p2"><div class="lolfig sol" data-lol='{"i": {"K": 200000}, "f": {}, "W": [{"v": -200000, "n": "friction"}], "sys": ["car"], "unit": "J"}'></div><div class="tchart"><div class="th x sm">Energy equation</div><div class="th y sm">Side calculation</div><div class="col x"><p class="ln" data-s="1"><var>K</var><sub>i</sub> + <var>U</var><sub>i</sub> + <var>W</var><sub>ext</sub> = <var>K</var><sub>f</sub> + <var>U</var><sub>f</sub> + Δ<var>E</var><sub>th</sub></p><p class="ln" data-s="2"><var>K</var><sub>i</sub> + <var>W</var><sub>f</sub> = 0</p><p class="ln" data-s="3"><var>K</var><sub>i</sub> − <var>F</var><sub>f</sub><var>d</var> = 0</p><p class="ln" data-s="6"><var>d</var> = <span class="frac"><span><span class="carry" data-from="p2-k">200 000</span></span><span>8000</span></span><span class="tag"><var>K</var><sub>i</sub> carried across</span></p><p class="ln ans" data-s="7"><var>d</var> = 25 m</p></div><div class="col y"><p class="ln" data-s="4"><var>K</var><sub>i</sub> = ½(1000)(20)²</p><p class="ln ans" data-s="5" id="p2-k"><var>K</var><sub>i</sub> = 200 000 J</p></div><svg class="arrows" aria-hidden="true"></svg></div><div class="narr" aria-live="polite"></div><div class="ctrl"><button type="button" data-act="prev">Previous</button><button type="button" class="primary" data-act="next">Next step</button><button type="button" data-act="all">Show all</button><button type="button" data-act="reset">Start over</button></div><ol class="print-notes"></ol></div>
+    <div class="work print-only"><div class="fbd-box">LOL energy bar chart or diagram</div><div class="tchart blank"><div class="th x sm">Energy equation</div><div class="th y sm">Side calculation</div><div class="col x"><p class="ln">&nbsp;</p></div><div class="col y"><p class="ln">&nbsp;</p></div></div></div>
+  </div>
+  <div class="prob" data-hint="At constant speed, F = mg. Then P = Fv.">
+    <h3>Practice 3 <span class="ptype">Power</span></h3>
+    <p>A crane lifts a 400 kg beam straight up at a constant 3 m/s. What power does the crane deliver? How long does it take to lift the beam 15 m?</p>
+    
+    <div class="answers"><label><var>P</var> = <input type="number" step="any" inputmode="decimal" data-ans="12000" aria-label="power"> W</label><label>Δ<var>t</var> = <input type="number" step="any" inputmode="decimal" data-ans="5" aria-label="time"> s</label></div>
+    <div class="pctrl"><button type="button" class="primary check">Check</button><button type="button" class="showsol" aria-expanded="false">Show solution</button></div>
+    <p class="fb" aria-live="polite"></p>
+    <div class="psol" hidden data-stepper="p3"><div class="tchart"><div class="th x sm">Power</div><div class="th y sm">Time</div><div class="col x"><p class="ln" data-s="1">Constant speed: <var>F</var> = <var>mg</var> = 400(10) = 4000 N</p><p class="ln" data-s="2"><var>P</var> = <var>Fv</var> = 4000(3)</p><p class="ln ans" data-s="3" id="p3-p"><var>P</var> = 12 000 W</p></div><div class="col y"><p class="ln" data-s="4"><var>W</var> = <var>mgh</var> = 4000(15) = 60 000 J</p><p class="ln" data-s="5">Δ<var>t</var> = <span class="frac"><span><var>W</var></span><span><var>P</var></span></span> = <span class="frac"><span>60 000</span><span><span class="carry" data-from="p3-p">12 000</span></span></span><span class="tag"><var>P</var> carried across</span></p><p class="ln ans" data-s="6">Δ<var>t</var> = 5 s</p></div><svg class="arrows" aria-hidden="true"></svg></div><div class="narr" aria-live="polite"></div><div class="ctrl"><button type="button" data-act="prev">Previous</button><button type="button" class="primary" data-act="next">Next step</button><button type="button" data-act="all">Show all</button><button type="button" data-act="reset">Start over</button></div><ol class="print-notes"></ol></div>
+    <div class="work print-only"><div class="fbd-box">LOL energy bar chart or diagram</div><div class="tchart blank"><div class="th x sm">Power</div><div class="th y sm">Time</div><div class="col x"><p class="ln">&nbsp;</p></div><div class="col y"><p class="ln">&nbsp;</p></div></div></div>
+  </div>
+  <div class="prob" data-hint="Work = area under the F–x graph (rectangle + triangle). Then W = ½mv².">
+    <h3>Practice 4 <span class="ptype">Work from a graph</span></h3>
+    <p>A 2 kg cart starts from rest on a frictionless track. The net force on it changes with position as shown. How much work does the force do from 0 to 7 m, and how fast is the cart moving at 7 m?</p>
+    <svg class="dia" viewBox="0 0 380 220" style="max-width:380px;margin:0 auto" role="img" aria-label="Force versus position graph: the force is 20 newtons from 0 to 3 meters, then decreases in a straight line to zero at 7 meters."><line class="s thin" x1="50" y1="190" x2="348" y2="190" marker-end="url(#ah)"/><line class="s thin" x1="50" y1="190" x2="50" y2="27.5" marker-end="url(#ah)"/><line class="s thin" x1="86" y1="190" x2="86" y2="195"/><text x="86.0" y="210.0" text-anchor="middle" font-size="12">1</text><line class="s thin" x1="122" y1="190" x2="122" y2="195"/><text x="122.0" y="210.0" text-anchor="middle" font-size="12">2</text><line class="s thin" x1="158" y1="190" x2="158" y2="195"/><text x="158.0" y="210.0" text-anchor="middle" font-size="12">3</text><line class="s thin" x1="194" y1="190" x2="194" y2="195"/><text x="194.0" y="210.0" text-anchor="middle" font-size="12">4</text><line class="s thin" x1="230" y1="190" x2="230" y2="195"/><text x="230.0" y="210.0" text-anchor="middle" font-size="12">5</text><line class="s thin" x1="266" y1="190" x2="266" y2="195"/><text x="266.0" y="210.0" text-anchor="middle" font-size="12">6</text><line class="s thin" x1="302" y1="190" x2="302" y2="195"/><text x="302.0" y="210.0" text-anchor="middle" font-size="12">7</text><line class="s thin" x1="338" y1="190" x2="338" y2="195"/><text x="338.0" y="210.0" text-anchor="middle" font-size="12">8</text><line class="s ref" x1="50" y1="125.0" x2="338" y2="125.0"/><text x="42.0" y="129.0" text-anchor="end" font-size="12">10</text><line class="s ref" x1="50" y1="60.0" x2="338" y2="60.0"/><text x="42.0" y="64.0" text-anchor="end" font-size="12">20</text><polygon points="50,190 50,60.0 158,60.0 302,190" style="fill:var(--tint)"/><polyline class="s" points="50,60.0 158,60.0 302,190" fill="none"/><text x="350.0" y="195.0" text-anchor="start" font-size="13"><tspan class="it">x</tspan><tspan> (m)</tspan></text><text x="44.0" y="19.5" text-anchor="start" font-size="13"><tspan class="it">F</tspan><tspan> (N)</tspan></text></svg>
+    <div class="answers"><label><var>W</var> = <input type="number" step="any" inputmode="decimal" data-ans="100" aria-label="work"> J</label><label><var>v</var> = <input type="number" step="any" inputmode="decimal" data-ans="10" aria-label="final speed"> m/s</label></div>
+    <div class="pctrl"><button type="button" class="primary check">Check</button><button type="button" class="showsol" aria-expanded="false">Show solution</button></div>
+    <p class="fb" aria-live="polite"></p>
+    <div class="psol" hidden data-stepper="p4"><div class="tchart"><div class="th x sm">Work from the graph</div><div class="th y sm">Work–energy theorem</div><div class="col x"><p class="ln" data-s="1"><var>W</var> = area under the <var>F</var>–<var>x</var> graph</p><p class="ln" data-s="2">Rectangle: 20(3) = 60 J</p><p class="ln" data-s="3">Triangle: ½(4)(20) = 40 J</p><p class="ln ans" data-s="4" id="p4-w"><var>W</var> = 100 J</p></div><div class="col y"><p class="ln" data-s="5"><var>W</var><sub>net</sub> = Δ<var>K</var></p><p class="ln" data-s="6"><span class="carry" data-from="p4-w">100</span> = ½(2)<var>v</var>² − 0<span class="tag"><var>W</var> carried across</span></p><p class="ln" data-s="7"><var>v</var>² = 100</p><p class="ln ans" data-s="8"><var>v</var> = 10 m/s</p></div><svg class="arrows" aria-hidden="true"></svg></div><div class="narr" aria-live="polite"></div><div class="ctrl"><button type="button" data-act="prev">Previous</button><button type="button" class="primary" data-act="next">Next step</button><button type="button" data-act="all">Show all</button><button type="button" data-act="reset">Start over</button></div><ol class="print-notes"></ol></div>
+    <div class="work print-only"><div class="fbd-box">LOL energy bar chart or diagram</div><div class="tchart blank"><div class="th x sm">Work from the graph</div><div class="th y sm">Work–energy theorem</div><div class="col x"><p class="ln">&nbsp;</p></div><div class="col y"><p class="ln">&nbsp;</p></div></div></div>
+  </div>
+  <div class="prob" data-hint="U_s = ½kx². At the top all of it is U_g; partway, U_s = U_g + K.">
+    <h3>Practice 5 <span class="ptype">Spring energy</span></h3>
+    <p>A 0.5 kg ball sits on a vertical spring (k = 1000 N/m) compressed by 0.2 m. The spring launches the ball straight up. Measuring heights from the ball’s starting position, how high does it rise? How fast is it moving 2.2 m above the start? Ignore air resistance.</p>
+    
+    <div class="answers"><label><var>h</var> = <input type="number" step="any" inputmode="decimal" data-ans="4" aria-label="maximum height"> m</label><label><var>v</var> = <input type="number" step="any" inputmode="decimal" data-ans="6" aria-label="speed at 2.2 m"> m/s</label></div>
+    <div class="pctrl"><button type="button" class="primary check">Check</button><button type="button" class="showsol" aria-expanded="false">Show solution</button></div>
+    <p class="fb" aria-live="polite"></p>
+    <div class="psol" hidden data-stepper="p5"><div class="lolfig sol" data-lol='{"i": {"Us": 20}, "f": {"Ug": 20}, "sys": ["ball", "spring", "Earth"], "unit": "J"}'></div><div class="tchart"><div class="th x sm">Highest point</div><div class="th y sm">At 2.2 m</div><div class="col x"><p class="ln" data-s="1"><var>K</var><sub>i</sub> + <var>U</var><sub>i</sub> + <var>W</var><sub>ext</sub> = <var>K</var><sub>f</sub> + <var>U</var><sub>f</sub> + Δ<var>E</var><sub>th</sub></p><p class="ln" data-s="2"><var>U</var><sub>s,i</sub> = <var>U</var><sub>g,f</sub></p><p class="ln" data-s="3"><var>U</var><sub>s,i</sub> = ½(1000)(0.2)²</p><p class="ln ans" data-s="4" id="p5-us"><var>U</var><sub>s,i</sub> = 20 J</p><p class="ln" data-s="5">20 = 0.5(10)<var>h</var></p><p class="ln ans" data-s="6"><var>h</var> = 4 m</p></div><div class="col y"><p class="ln" data-s="7"><var>U</var><sub>s,i</sub> = <var>U</var><sub>g,f</sub> + <var>K</var><sub>f</sub></p><p class="ln" data-s="8"><span class="carry" data-from="p5-us">20</span> = 0.5(10)(2.2) + ½(0.5)<var>v</var>²<span class="tag"><var>U</var><sub>s,i</sub> carried across</span></p><p class="ln" data-s="9">20 = 11 + 0.25<var>v</var>²</p><p class="ln ans" data-s="10"><var>v</var> = 6 m/s</p></div><svg class="arrows" aria-hidden="true"></svg></div><div class="narr" aria-live="polite"></div><div class="ctrl"><button type="button" data-act="prev">Previous</button><button type="button" class="primary" data-act="next">Next step</button><button type="button" data-act="all">Show all</button><button type="button" data-act="reset">Start over</button></div><ol class="print-notes"></ol></div>
+    <div class="work print-only"><div class="fbd-box">LOL energy bar chart or diagram</div><div class="tchart blank"><div class="th x sm">Highest point</div><div class="th y sm">At 2.2 m</div><div class="col x"><p class="ln">&nbsp;</p></div><div class="col y"><p class="ln">&nbsp;</p></div></div></div>
+  </div>
+  <div class="prob" data-hint="mgh = ½mv². The mass cancels.">
+    <h3>Practice 6 <span class="ptype">Conservation of energy</span></h3>
+    <p>A 200 kg roller coaster cart starts from rest at the top of a 45 m hill on a frictionless track. How fast is it moving at the bottom? At what height is it moving at 20 m/s?</p>
+    
+    <div class="answers"><label><var>v</var> = <input type="number" step="any" inputmode="decimal" data-ans="30" aria-label="speed at the bottom"> m/s</label><label><var>h</var> = <input type="number" step="any" inputmode="decimal" data-ans="25" aria-label="height"> m</label></div>
+    <div class="pctrl"><button type="button" class="primary check">Check</button><button type="button" class="showsol" aria-expanded="false">Show solution</button></div>
+    <p class="fb" aria-live="polite"></p>
+    <div class="psol" hidden data-stepper="p6"><div class="lolfig sol" data-lol='{"i": {"Ug": 90000}, "f": {"K": 90000}, "sys": ["cart", "track", "Earth"], "unit": "J"}'></div><div class="tchart"><div class="th x sm">Bottom of the hill</div><div class="th y sm">Where v = 20 m/s</div><div class="col x"><p class="ln" data-s="1"><var>U</var><sub>g,i</sub> = <var>K</var><sub>f</sub></p><p class="ln" data-s="2"><var>mgh</var> = ½<var>mv</var>²</p><p class="ln" data-s="3"><var>v</var> = <span class="sqrt">√<span>2<var>gh</var></span></span> = <span class="sqrt">√<span>2(10)(45)</span></span></p><p class="ln ans" data-s="4"><var>v</var> = 30 m/s</p></div><div class="col y"><p class="ln" data-s="5"><var>U</var><sub>g,i</sub> = <var>U</var><sub>g,f</sub> + <var>K</var><sub>f</sub></p><p class="ln" data-s="6"><var>g</var><var>h</var><sub>i</sub> = <var>gh</var> + ½<var>v</var>²</p><p class="ln" data-s="7">10(45) = 10<var>h</var> + ½(20)²</p><p class="ln" data-s="8">450 = 10<var>h</var> + 200</p><p class="ln ans" data-s="9"><var>h</var> = 25 m</p></div><svg class="arrows" aria-hidden="true"></svg></div><div class="narr" aria-live="polite"></div><div class="ctrl"><button type="button" data-act="prev">Previous</button><button type="button" class="primary" data-act="next">Next step</button><button type="button" data-act="all">Show all</button><button type="button" data-act="reset">Start over</button></div><ol class="print-notes"></ol></div>
+    <div class="work print-only"><div class="fbd-box">LOL energy bar chart or diagram</div><div class="tchart blank"><div class="th x sm">Bottom of the hill</div><div class="th y sm">Where v = 20 m/s</div><div class="col x"><p class="ln">&nbsp;</p></div><div class="col y"><p class="ln">&nbsp;</p></div></div></div>
+  </div>
+  <div class="prob" data-hint="Compare U_g at the top with K at the bottom. The difference left as friction work (or became thermal energy).">
+    <h3>Practice 7 <span class="ptype">Friction and systems</span></h3>
+    <p>A 60 kg sledder starts from rest at the top of a 15 m hill and reaches the bottom at 10 m/s. (a) For the sledder–Earth system, how much work does friction from the snow do? (b) For the sledder–Earth–snow system, how much thermal energy is produced?</p>
+    
+    <div class="answers"><label><var>W</var><sub>f</sub> = <input type="number" step="any" inputmode="decimal" data-ans="-6000" aria-label="work by friction"> J</label><label>Δ<var>E</var><sub>th</sub> = <input type="number" step="any" inputmode="decimal" data-ans="6000" aria-label="thermal energy"> J</label></div>
+    <div class="pctrl"><button type="button" class="primary check">Check</button><button type="button" class="showsol" aria-expanded="false">Show solution</button></div>
+    <p class="fb" aria-live="polite"></p>
+    <div class="psol" hidden data-stepper="p7"><div class="lolfig sol" data-lol='{"i": {"Ug": 9000}, "f": {"K": 3000}, "W": [{"v": -6000, "n": "friction"}], "sys": ["sledder", "Earth"], "unit": "J"}'></div><div class="lolfig sol" data-lol='{"i": {"Ug": 9000}, "f": {"K": 3000, "Eth": 6000}, "sys": ["sledder", "snow", "Earth"], "unit": "J"}'></div><div class="tchart"><div class="th x sm">Snow outside</div><div class="th y sm">Snow inside</div><div class="col x"><p class="ln" data-s="1"><var>U</var><sub>g,i</sub> + <var>W</var><sub>f</sub> = <var>K</var><sub>f</sub></p><p class="ln" data-s="2"><var>W</var><sub>f</sub> = ½(60)(10)² − 60(10)(15)</p><p class="ln" data-s="3"><var>W</var><sub>f</sub> = 3000 − 9000</p><p class="ln ans" data-s="4" id="p7-w"><var>W</var><sub>f</sub> = −6000 J</p></div><div class="col y"><p class="ln" data-s="5"><var>U</var><sub>g,i</sub> = <var>K</var><sub>f</sub> + Δ<var>E</var><sub>th</sub></p><p class="ln" data-s="6">Δ<var>E</var><sub>th</sub> = −(<span class="carry" data-from="p7-w">−6000</span>)<span class="tag">same energy, other side of the boundary</span></p><p class="ln ans" data-s="7">Δ<var>E</var><sub>th</sub> = +6000 J</p></div><svg class="arrows" aria-hidden="true"></svg></div><div class="narr" aria-live="polite"></div><div class="ctrl"><button type="button" data-act="prev">Previous</button><button type="button" class="primary" data-act="next">Next step</button><button type="button" data-act="all">Show all</button><button type="button" data-act="reset">Start over</button></div><ol class="print-notes"></ol></div>
+    <div class="work print-only"><div class="fbd-box">LOL energy bar chart or diagram</div><div class="tchart blank"><div class="th x sm">Snow outside</div><div class="th y sm">Snow inside</div><div class="col x"><p class="ln">&nbsp;</p></div><div class="col y"><p class="ln">&nbsp;</p></div></div></div>
+  </div>
+  <div class="prob" data-hint="Choose zero height at the lowest point. Then mgh = ½kx².">
+    <h3>Practice 8 <span class="ptype">Derivation</span></h3>
+    <p>A 2 kg block is released from rest above a vertical spring (k = 800 N/m). It falls, lands on the spring, and compresses it. From release to the lowest point, the block drops 0.8 m in total. Derive an expression for the maximum compression x in terms of m, g, h, and k, then find its value.</p>
+    
+    <div class="answers"><label><var>x</var> = <input type="number" step="any" inputmode="decimal" data-ans="0.2" aria-label="maximum compression"> m</label></div>
+    <div class="pctrl"><button type="button" class="primary check">Check</button><button type="button" class="showsol" aria-expanded="false">Show solution</button></div>
+    <p class="fb" aria-live="polite"></p>
+    <div class="psol" hidden data-stepper="p8"><div class="lolfig sol" data-lol='{"i": {"Ug": 16}, "f": {"Us": 16}, "sys": ["block", "spring", "Earth"], "unit": "J"}'></div><div class="tchart"><div class="th x sm">Energy equation</div><div class="th y sm">Side calculation</div><div class="col x"><p class="ln" data-s="1"><var>U</var><sub>g,i</sub> = <var>U</var><sub>s,f</sub></p><p class="ln" data-s="2"><var>mgh</var> = ½<var>kx</var>²</p><p class="ln" data-s="3"><var>x</var> = <span class="sqrt">√<span><span class="frac"><span>2<var>mgh</var></span><span><var>k</var></span></span></span></span></p><p class="ln" data-s="6"><var>x</var> = <span class="sqrt">√<span><span class="frac"><span><span class="carry" data-from="p8-n">32</span></span><span>800</span></span></span></span><span class="tag">carried across</span></p><p class="ln ans" data-s="7"><var>x</var> = 0.2 m</p></div><div class="col y"><p class="ln" data-s="4">2<var>mgh</var> = 2(2)(10)(0.8)</p><p class="ln ans" data-s="5" id="p8-n">2<var>mgh</var> = 32 J</p></div><svg class="arrows" aria-hidden="true"></svg></div><div class="narr" aria-live="polite"></div><div class="ctrl"><button type="button" data-act="prev">Previous</button><button type="button" class="primary" data-act="next">Next step</button><button type="button" data-act="all">Show all</button><button type="button" data-act="reset">Start over</button></div><ol class="print-notes"></ol></div>
+    <div class="work print-only"><div class="fbd-box">LOL energy bar chart or diagram</div><div class="tchart blank"><div class="th x sm">Energy equation</div><div class="th y sm">Side calculation</div><div class="col x"><p class="ln">&nbsp;</p></div><div class="col y"><p class="ln">&nbsp;</p></div></div></div>
+  </div></section><section id="key" class="print-only"><h2>Answer key</h2></section>
+</main>
+<script>
+const NOTES = {"w1": ["Every force does work by the same rule: <var>W</var> = <var>Fd</var> cos θ, where θ is the angle between the force and the displacement.", "The rope pulls at 37° to the motion, so only its horizontal part, 100 cos 37° = 80 N, does work.", "Box it: the rope does +400 J of work. Positive work adds energy to the box.", "Gravity and the normal force are perpendicular to the motion (θ = 90°, cos 90° = 0). They do no work.", "Friction needs the normal force. The rope’s upward part (60 N) holds up some of the weight, so <var>F</var><sub>N</sub> is only 40 N.", "Friction is μ<var>F</var><sub>N</sub> = 16 N, pointing backward.", "Friction points opposite the motion: θ = 180°, and cos 180° = −1.", "Box it: friction does −80 J. Negative work takes energy away from the box.", "The work–energy theorem uses the <em>net</em> work: add the work done by every force.", "Carry both works across. Gravity and normal force add zero.", "Net work: 320 J.", "The work–energy theorem: net work equals the change in kinetic energy. The box started at rest.", "Solve for <var>v</var>: <var>v</var>² = 64.", "Box it: the box is moving at 8 m/s after 5 m."], "w2": ["Average power is total work divided by total time.", "Gravity is the only force doing work: <var>W</var> = <var>mgh</var> = 200 J (the same as the drop in <var>U</var><sub>g</sub>).", "Find the fall time with kinematics, starting from rest.", "It takes 1 s to fall 5 m.", "Divide work by time.", "Box it: gravity delivers 200 W on average.", "Power at one instant is <var>P</var> = <var>Fv</var> (force times velocity, when they point the same way).", "At the instant of release the melon isn’t moving yet, so gravity delivers zero power.", "Use energy to find the speed just before impact.", "The melon reaches 10 m/s.", "Gravity’s force is <var>mg</var> = 40 N.", "Box it: 400 W. The power rises from 0 to 400 W as the melon speeds up; the 200 W average is in between."], "w3": ["Start every energy problem with the full equation (<var>U</var> stands for all the potential energy: <var>U</var><sub>g</sub> + <var>U</var><sub>s</sub>). Then cross out every term that is zero for your system (block + spring + Earth).", "At the start the block is at rest on the ground: only the spring holds energy. At the highest point the block is momentarily at rest and the spring is relaxed: only <var>U</var><sub>g</sub>. No friction and nothing outside does work, so <var>W</var><sub>ext</sub> = 0.", "Spring energy: <var>U</var><sub>s</sub> = ½<var>kx</var>².", "Box it: the spring stores 100 J.", "All 100 J becomes <var>U</var><sub>g</sub> at the top.", "Box it: the block rises 5 m. The ramp’s angle doesn’t matter; only the height does.", "Partway up, the energy is split between <var>U</var><sub>g</sub> and <var>K</var>.", "Carry the 100 J across. <var>U</var><sub>g</sub> at 3.2 m is 64 J.", "That leaves 36 J of kinetic energy: ½(2)<var>v</var>² = 36.", "Box it: 6 m/s."], "w4": ["System 1: skier + Earth. The snow is outside, so friction from the snow is an external force that does work on the system.", "Initial: at rest at the top, only <var>U</var><sub>g</sub>. Final: at the bottom (zero height), only <var>K</var>. Friction’s work is the energy that crosses the boundary.", "Solve for the work done by friction.", "<var>K</var><sub>f</sub> = ½(50)(16)² and <var>U</var><sub>g,i</sub> = 50(10)(20).", "6400 J of kinetic energy at the bottom, from 10 000 J of <var>U</var><sub>g</sub>.", "Box it: friction does −3600 J of work. Energy leaves the skier–Earth system.", "System 2: skier + Earth + snow. Now friction acts between two objects inside the system, so no external work is done.", "Instead, the 3600 J stays in the system as thermal energy: the skis and snow warm up.", "Carry the work across. The energy that left system 1 is exactly the thermal energy that appears in system 2.", "Box it: Δ<var>E</var><sub>th</sub> = +3600 J. Both choices are correct; choose whichever matches the question."], "p1": ["Work uses only the part of the force along the motion: <var>Fd</var> cos θ.", "θ = 37° is the angle between the handle and the ground.", "cos 37° ≈ 0.8.", "Box it: the pull does 400 J of work.", "The normal force points straight up; the wagon moves horizontally.", "cos 90° = 0.", "Box it: the normal force does no work."], "p2": ["System: the car only. The road is outside, so braking friction is an external force.", "Initial: moving, so only <var>K</var>. Final: stopped, so nothing. Friction’s work removes all the kinetic energy.", "Friction points opposite the motion: <var>W</var><sub>f</sub> = −<var>F</var><sub>f</sub><var>d</var>.", "Find the car’s kinetic energy first.", "Box it: 200 000 J.", "Carry it across and divide by the braking force.", "Box it: the car skids 25 m."], "p3": ["At constant speed, the crane’s upward pull balances the weight.", "<var>P</var> = <var>Fv</var>.", "Box it: 12 000 W (12 kW, about 16 horsepower).", "Work to lift 15 m: <var>mgh</var>.", "Carry the power across: Δ<var>t</var> = <var>W</var>/<var>P</var>.", "Box it: 5 s. Check: 15 m at 3 m/s also takes 5 s ✓"], "p4": ["When the force changes, work is the area under the force–position graph.", "From 0 to 3 m: a rectangle 3 m wide and 20 N tall.", "From 3 to 7 m: a triangle 4 m wide and 20 N tall.", "Box it: 100 J.", "The force is the net force, so its work equals the change in kinetic energy.", "Carry the work across. The cart starts from rest.", "Solve: <var>v</var>² = 100.", "Box it: 10 m/s."], "p5": ["System: ball + spring + Earth, no air resistance, so <var>W</var><sub>ext</sub> = 0.", "Start: ball at rest on the compressed spring (zero height). Top: ball momentarily at rest, spring relaxed.", "<var>U</var><sub>s</sub> = ½<var>kx</var>², with <var>x</var> = 0.2 m.", "Box it: 20 J.", "All of it becomes <var>U</var><sub>g</sub> = <var>mgh</var>.", "Box it: the ball rises 4 m above its starting point.", "At 2.2 m, the energy is split between <var>U</var><sub>g</sub> and <var>K</var>.", "Carry the 20 J across. <var>U</var><sub>g</sub> = 11 J at 2.2 m.", "That leaves 9 J of kinetic energy.", "Box it: 6 m/s."], "p6": ["System: cart + track + Earth, frictionless. The cart starts at rest, so all its energy is <var>U</var><sub>g</sub>.", "At the bottom (zero height) it is all kinetic energy.", "The mass cancels: <var>v</var> = √(2<var>gh</var>).", "Box it: 30 m/s.", "Partway down, the energy is split.", "Divide every term by <var>m</var>; the mass cancels again.", "Plug in.", "½(20)² = 200.", "Box it: 25 m above the bottom."], "p7": ["System: sled + Earth. Friction from the snow is external and does work.", "<var>K</var><sub>f</sub> = 3000 J and <var>U</var><sub>g,i</sub> = 9000 J.", "Subtract.", "Box it: −6000 J. Two-thirds of the energy leaves the system.", "System: sled + Earth + snow. Friction is now internal; the energy shows up as thermal energy instead.", "Carry the work across.", "Box it: +6000 J of thermal energy."], "p8": ["System: block + spring + Earth. Put zero height at the lowest point. The block starts and ends at rest.", "So all the starting <var>U</var><sub>g</sub> ends up in the spring.", "Solve for <var>x</var> with symbols first. This is the derivation.", "Now the numbers. <var>h</var> is the total drop, 0.8 m.", "Box it: 32 J.", "Carry it across.", "Box it: the spring compresses 0.2 m."]};
+/* ---------- Helpers ---------- */
+const $ = id => document.getElementById(id);
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const G = 6.67e-11, g0 = 10;
+function fmt(x, d = 1){
+  if(!isFinite(x)) return "–";
+  if(Math.abs(x - Math.round(x)) < 0.005 && Math.abs(x) >= 1) return Math.round(x).toLocaleString("en-US").replace(/,/g, " ");
+  let s = x.toFixed(d);
+  if(s.includes(".")) s = s.replace(/\.?0+$/, "");
+  return s;
+}
+function sci(x, d = 2){
+  if(x === 0) return "0";
+  const e = Math.floor(Math.log10(Math.abs(x)));
+  if(e >= -2 && e <= 4) return fmt(x, d);
+  const m = x / Math.pow(10, e);
+  return `${m.toFixed(d)} × 10<sup>${e < 0 ? "−" + (-e) : e}</sup>`;
+}
+function lab(main, sub = "", rest = "", size = 11){
+  let s = `<tspan class="it">${main}</tspan>`;
+  if(sub) s += `<tspan dy="4" font-size="${size}">${sub}</tspan><tspan dy="-4">${rest}</tspan>`;
+  else if(rest) s += `<tspan>${rest}</tspan>`;
+  return s;
+}
+function arrow(x1, y1, x2, y2, cls = "s", marker = "ah"){
+  if(Math.hypot(x2 - x1, y2 - y1) < 4) return "";
+  return `<line class="${cls}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" marker-end="url(#${marker})"/>`;
+}
+function text(x, y, html, anchor = "start", size = 14, cls = ""){
+  return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" font-size="${size}"${cls ? ` class="${cls}"` : ""}>${html}</text>`;
+}
+function centerMark(x, y){
+  return `<line class="s thin" x1="${x - 6}" y1="${y}" x2="${x + 6}" y2="${y}"/><line class="s thin" x1="${x}" y1="${y - 6}" x2="${x}" y2="${y + 6}"/>`;
+}
+function segButtons(root, items, onPick, initial){
+  const btns = items.map(([id, label]) => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = label;
+    b.style.fontSize = ".88rem"; b.style.padding = ".35rem .75rem";
+    b.addEventListener("click", () => { set(id); onPick(id); });
+    root.appendChild(b); return [id, b];
+  });
+  function set(id){ btns.forEach(([i, b]) => b.setAttribute("aria-pressed", String(i === id))); }
+  set(initial);
+}
+/* Runs step(dt) every frame while the element is on screen */
+function animate(el, step){
+  let visible = false, running = false, last = null;
+  const tick = now => {
+    if(!visible){ running = false; return; }
+    const dt = last === null ? 0 : Math.min(0.05, (now - last) / 1000);
+    last = now; step(dt); requestAnimationFrame(tick);
+  };
+  new IntersectionObserver(es => {
+    visible = es[0].isIntersecting;
+    if(visible && !running){ running = true; last = null; requestAnimationFrame(tick); }
+  }).observe(el);
+}
+function playButton(btn, state){
+  const sync = () => btn.textContent = state.playing ? "Pause" : "Play";
+  btn.addEventListener("click", () => { state.playing = !state.playing; sync(); });
+  sync();
+}
+
+/* ---------- Sorter / quiz ---------- */
+function makeSorter(root, cats, items, scoreEl){
+  let score = 0, done = 0;
+  items.forEach(([q, ans, why], i) => {
+    const d = document.createElement("div"); d.className = "sort-item";
+    d.innerHTML = `<p class="q">${i + 1}. ${q}</p><div class="seg" role="group" aria-label="Choices"></div><p class="fb" aria-live="polite"></p>`;
+    const seg = d.querySelector(".seg"), fb = d.querySelector(".fb");
+    let answered = false;
+    cats.forEach((c, j) => {
+      const b = document.createElement("button"); b.type = "button"; b.innerHTML = c;
+      b.addEventListener("click", () => {
+        if(answered) return;
+        if(j === ans){
+          answered = true; b.classList.add("right");
+          fb.innerHTML = `✓ <strong>Yes.</strong> ${why}`;
+          if(!d.dataset.miss) score++;
+          done++;
+          seg.querySelectorAll("button").forEach(x => x.disabled = x !== b);
+          if(done === items.length) scoreEl.textContent = `You got ${score} of ${items.length} on the first try.`;
+        } else {
+          d.dataset.miss = 1; b.classList.add("wrong"); b.disabled = true;
+          fb.innerHTML = "✗ Not quite. Try again.";
+        }
+      });
+      seg.appendChild(b);
+    });
+    root.appendChild(d);
+  });
+}
+
+/* ---------- LOL energy bar charts ---------- */
+const LOL_I = [["K", ""], ["U", "g"], ["U", "s"]];
+const LOL_F = [["K", ""], ["U", "g"], ["U", "s"], ["ΔE", "th"]];
+function nfmt(v){
+  const a = Math.abs(v);
+  const s = a >= 10000 ? Math.round(a).toLocaleString("en-US").replace(/,/g, " ") : fmt(a, 1);
+  return (v < 0 ? "−" : "") + s;
+}
+function lolSVG(spec){
+  const blocks = !spec.unit, unit = spec.unit ? " " + spec.unit : "";
+  const iv = [spec.i.K || 0, spec.i.Ug || 0, spec.i.Us || 0];
+  const fv = [spec.f.K || 0, spec.f.Ug || 0, spec.f.Us || 0, spec.f.Eth || 0];
+  const Ws = (spec.W || []).filter(w => Math.abs(w.v) > 1e-9);
+  const base = 236, gridN = spec.grid || 6;
+  const per = blocks ? 172 / gridN : 150 / Math.max(1e-9, ...iv, ...fv);
+  let g = text(116, 24, "Initial", "middle", 17, "lab") + text(498, 24, "Final", "middle", 17, "lab");
+  const axes = [[28, 204], [392, 604]];
+  if(blocks) axes.forEach(([a, b]) => {
+    for(let k = 1; k <= gridN; k++){ const y = (base - k * per).toFixed(1); g += `<line class="grid" x1="${a}" y1="${y}" x2="${b}" y2="${y}"/>`; }
+  });
+  axes.forEach(([a, b]) => g += `<line class="axis" x1="${a}" y1="${base}" x2="${b}" y2="${base}"/><line class="axis" x1="${a}" y1="${base}" x2="${a}" y2="${base - 178}"/>`);
+  const col = (x, w, v, name) => {
+    let s = "";
+    if(v > 1e-9){
+      if(blocks){
+        const n = Math.round(v);
+        for(let k = 0; k < n; k++) s += `<rect class="bar" x="${x}" y="${(base - (k + 1) * per).toFixed(1)}" width="${w}" height="${per.toFixed(1)}"/>`;
+      } else {
+        const h = v * per;
+        s += `<rect class="bar" x="${x}" y="${(base - h).toFixed(1)}" width="${w}" height="${h.toFixed(1)}"/>` + text(x + w / 2, base - h - 6, nfmt(v), "middle", 13);
+      }
+    } else s += text(x + w / 2, base - 5, "×", "middle", 20);
+    s += text(x + w / 2, base + 25, lab(name[0], name[1], "", 12), "middle", 18);
+    return s;
+  };
+  LOL_I.forEach((n, k) => g += col(40 + k * 56, 40, iv[k], n));
+  LOL_F.forEach((n, k) => g += col(402 + k * 50, 38, fv[k], n));
+  const cx = 305, cy = 146, R = 64;
+  g += `<circle class="s fp" cx="${cx}" cy="${cy}" r="${R}"/>`;
+  const objs = spec.sys || [], lh = 17, y0 = cy - (objs.length - 1) * lh / 2 + 5;
+  objs.forEach((o, k) => g += text(cx, y0 + k * lh, o, "middle", 14, "lab"));
+  const place = (list, dirIn) => list.forEach((w, k) => {
+    const n = list.length, dx = n === 1 ? 0 : (k === 0 ? -30 : 30), x = cx + dx;
+    const edge = Math.sqrt(R * R - dx * dx);
+    const [y1, y2] = dirIn ? [4, cy - edge - 3] : [cy + edge + 2, 284];
+    g += arrow(x, y1, x, y2);
+    const left = n > 1 && k === 0;
+    let ax = left ? x - 8 : x + 8, anc = left ? "end" : "start", ly = 30;
+    if(!dirIn){ ax = x; anc = "middle"; ly = 304; }
+    g += text(ax, ly, `<tspan class="it">W</tspan> = ${w.v > 0 ? "+" : ""}${nfmt(w.v)}${unit}`, anc, 14);
+    if(w.n) g += text(ax, ly + 16, w.n, anc, 12, "lab");
+  });
+  place(Ws.filter(w => w.v > 0), true);
+  place(Ws.filter(w => w.v < 0), false);
+  if(spec.anat){
+    g += text(116, 50, "each block = one unit of energy", "middle", 12, "anat");
+    g += text(116, 292, "× means none of this form", "middle", 12, "anat");
+    g += text(305, 228, "system boundary", "middle", 12, "anat");
+    g += text(604, 92, "thermal energy made", "end", 12, "anat") + text(604, 106, "inside the system ↓", "end", 12, "anat");
+  }
+  return g;
+}
+function lolEq(spec){
+  const u = spec.unit ? ` (in ${spec.unit === "J" ? "joules" : spec.unit})` : " (in blocks)";
+  const L = [], Ln = [], Rr = [], Rn = [];
+  [["K", "K<sub>i</sub>"], ["Ug", "U<sub>g,i</sub>"], ["Us", "U<sub>s,i</sub>"]].forEach(([k, s]) => { const v = spec.i[k] || 0; if(v){ L.push(`<var>${s[0]}</var>${s.slice(1)}`); Ln.push(nfmt(v)); } });
+  (spec.W || []).forEach(w => { if(w.v){ L.push(`<var>W</var><sub>${w.n || "ext"}</sub>`); Ln.push(w.v < 0 ? `(${nfmt(w.v)})` : nfmt(w.v)); } });
+  [["K", "K<sub>f</sub>"], ["Ug", "U<sub>g,f</sub>"], ["Us", "U<sub>s,f</sub>"], ["Eth", "ΔE<sub>th</sub>"]].forEach(([k, s]) => {
+    const v = spec.f[k] || 0;
+    if(v){ Rr.push(k === "Eth" ? `Δ<var>E</var><sub>th</sub>` : `<var>${s[0]}</var>${s.slice(1)}`); Rn.push(nfmt(v)); }
+  });
+  const j = a => a.length ? a.join(" + ") : "0";
+  return `<p class="m lol-eq">${j(L)} = ${j(Rr)}</p><p class="m lol-eq">${j(Ln)} = ${j(Rn)}<span style="font-family:var(--sans);font-size:.85em">${u}</span></p>`;
+}
+function lolAria(spec){
+  const t = s => s.replace(/<[^>]+>/g, "");
+  return "LOL energy bar chart. " + t(lolEq(spec)).replace(/\s+/g, " ") + ". System: " + (spec.sys || []).join(", ");
+}
+function renderLOL(el, spec){
+  el.innerHTML = `<svg class="dia lol" viewBox="0 0 610 326" role="img" aria-label="${lolAria(spec)}">${lolSVG(spec)}</svg>` + (spec.eq === false ? "" : lolEq(spec));
+}
+document.querySelectorAll(".lolfig[data-lol]").forEach(el => renderLOL(el, JSON.parse(el.dataset.lol)));
+
+/* ---------- Quizzes ---------- */
+makeSorter($("sort-work"), ["Positive", "Negative", "Zero"], [
+  ["Gravity on a ball thrown upward, while the ball is rising.", 1, "Gravity points down; the ball moves up (θ = 180°). Gravity takes kinetic energy away."],
+  ["Gravity on an apple falling from a tree.", 0, "Force and motion are both downward (θ = 0°)."],
+  ["The normal force from the floor on a box sliding across it.", 2, "The normal force is vertical; the box moves horizontally (θ = 90°)."],
+  ["Friction on a box sliding across the floor.", 1, "Friction points opposite the motion (θ = 180°)."],
+  ["Tension in a string on a ball whirled in a horizontal circle.", 2, "Tension points toward the center; the velocity is tangent. They’re always perpendicular, so the ball’s speed never changes."],
+  ["Your hand lifting a backpack off the floor.", 0, "Your hand pushes up and the backpack moves up."],
+  ["Your hands on a box you carry across the room at constant height and speed.", 2, "Your hands push up; the box moves sideways. In physics, carrying it level does no work on it."],
+  ["The road’s friction on the tires of a car that is braking to a stop.", 1, "Friction opposes the car’s motion and removes its kinetic energy."]
+], $("sort-work-score"));
+makeSorter($("sort-sys"), ["Increases", "Decreases", "Stays the same"], [
+  ["A ball falls freely. System: the ball alone.", 0, "Earth is outside, so gravity is external and does positive work on the ball."],
+  ["A ball falls freely. System: ball + Earth.", 2, "Gravity is internal. U<sub>g</sub> turns into K; nothing crosses the boundary."],
+  ["A box slides to a stop on a rough floor. System: box + Earth.", 1, "The floor is outside, so friction is external and does negative work. Including Earth doesn’t include the floor."],
+  ["A box slides to a stop on a rough floor. System: box + floor + Earth.", 2, "Friction is internal. Kinetic energy becomes thermal energy inside the system."],
+  ["A person lifts a box at constant speed. System: box + Earth.", 0, "The person is outside and does positive work; the system’s U<sub>g</sub> grows."],
+  ["A person lifts a box at constant speed. System: the box alone.", 2, "The person does positive work and gravity does equal negative work. Net external work is zero, and the box’s K doesn’t change."],
+  ["A satellite moves in a circular orbit. System: the satellite alone.", 2, "Gravity is external, but it’s always perpendicular to the velocity, so it does no work."]
+], $("sort-sys-score"));
+
+/* ---------- Work explorer ---------- */
+(function(){
+  const m = 10, mg = 100;
+  ["wk-F", "wk-t", "wk-u", "wk-d"].forEach(id => $(id).addEventListener("input", draw));
+  function draw(){
+    const F = +$("wk-F").value, t = +$("wk-t").value, u = +$("wk-u").value, d = +$("wk-d").value;
+    $("wk-F-out").textContent = F + " N"; $("wk-t-out").textContent = t + "°"; $("wk-u-out").textContent = u.toFixed(2); $("wk-d-out").textContent = d + " m";
+    const th = t * Math.PI / 180, s = t === 37 ? 0.6 : Math.sin(th), c = t === 37 ? 0.8 : Math.cos(th);
+    const Fx = F * c, Fy = F * s, lifts = Fy >= mg, FN = Math.max(0, mg - Fy), fmax = u * FN, moves = !lifts && Fx > fmax + 1e-9;
+    const WF = moves ? Fx * d : 0, Wf = moves ? -fmax * d : 0, Wnet = WF + Wf, v = Math.sqrt(Math.max(0, 2 * Wnet / m));
+    // FBD
+    const cx = 140, cy = 120, k = 0.7;
+    let g = `<rect class="s fp" x="${cx - 25}" y="${cy - 25}" width="50" height="50"/>` + text(cx, cy + 5, "10 kg", "middle", 12, "lab");
+    if(F > 0){ const ex = cx + 25 + F * k * c, ey = cy - F * k * s; g += arrow(cx + 25, cy, ex, ey) + text(ex + 6, ey + (s > 0.2 ? -4 : 16), lab("F")); }
+    if(FN > 0) g += arrow(cx, cy - 25, cx, cy - 25 - FN * k) + text(cx + 8, cy - 25 - FN * k + 12, lab("F", "N"));
+    g += arrow(cx, cy + 25, cx, cy + 25 + mg * k) + text(cx + 8, cy + 25 + mg * k - 2, lab("F", "g"));
+    if(moves && fmax > 0) g += arrow(cx - 25, cy, cx - 25 - fmax * k, cy) + text(cx - 25 - fmax * k - 4, cy - 8, lab("F", "f"), "end");
+    if(moves) g += arrow(232, 236, 292, 236, "s thin") + text(262, 228, "motion", "middle", 12, "lab");
+    $("wk-fbd").innerHTML = g;
+    // Bars
+    const items = [["W", "F", WF], ["W", "f", Wf], ["W", "g", 0], ["W", "N", 0], ["W", "net", Wnet]];
+    const mx = Math.max(100, ...items.map(i => Math.abs(i[2]))), sc = 80 / mx, b0 = 130;
+    let h = `<line class="s thin" x1="20" y1="${b0}" x2="310" y2="${b0}"/>`;
+    items.forEach(([a, sub, val], i) => {
+      const x = 32 + i * 56, hh = val * sc;
+      if(Math.abs(val) > 0.5) h += `<rect x="${x}" y="${(hh > 0 ? b0 - hh : b0).toFixed(1)}" width="38" height="${Math.abs(hh).toFixed(1)}" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.5"/>`;
+      h += text(x + 19, hh >= 0 ? b0 - hh - 6 : b0 - hh + 16, `${val > 0 ? "+" : ""}${nfmt(Math.round(val))}`, "middle", 12);
+      h += text(x + 19, 232, lab(a, sub, "", 11), "middle", 16);
+    });
+    h += text(16, 14, "Work done (J)", "start", 12, "lab");
+    $("wk-bars").innerHTML = h;
+    let msg;
+    if(lifts) msg = "The pull’s upward part is larger than the box’s weight, so the box would lift off the floor. Lower the angle or the force.";
+    else if(!moves) msg = `The pull’s horizontal part (${fmt(Fx, 1)} N) isn’t larger than friction can be (${fmt(fmax, 1)} N), so the box doesn’t move. No displacement means no work.`;
+    else msg = `Net work ${nfmt(Math.round(Wnet))} J = Δ<var>K</var>, so the box ends at <strong>${fmt(v, 2)} m/s</strong>.`;
+    $("wk-read").innerHTML = `<p class="m"><var>W</var><sub>F</sub> = <var>Fd</var> cos θ = ${F}(${d})(${fmt(c, 2)}) = ${nfmt(Math.round(WF))} J</p>
+      <p class="m"><var>F</var><sub>N</sub> = <var>mg</var> − <var>F</var> sin θ = ${fmt(FN, 1)} N, &nbsp;<var>W</var><sub>f</sub> = −μ<var>F</var><sub>N</sub><var>d</var> = ${nfmt(Math.round(Wf))} J</p>
+      <p class="m"><var>W</var><sub>g</sub> = <var>W</var><sub>N</sub> = 0 (perpendicular to the motion)</p>
+      <p class="verdict">${msg}</p>`;
+  }
+  draw();
+})();
+
+/* ---------- System explorer ---------- */
+(function(){
+  const SC = {
+    fall: {label: "A ball falls", main: "Ball", objs: ["Ball", "Earth"], desc: "A ball falls toward the ground. Ignore air resistance.",
+      ints: [{a: "Ball", b: "Earth", name: "gravity", w: {Ball: 1}, inNote: "energy moves from <var>U</var><sub>g</sub> to <var>K</var> inside the system"}]},
+    slide: {label: "A box slides to a stop", main: "Box", objs: ["Box", "Floor", "Earth"], desc: "A box slides across a rough, level floor and stops. (The normal force is perpendicular to the motion and does no work.)",
+      ints: [{a: "Box", b: "Floor", name: "friction", w: {Box: -1}, inNote: "kinetic energy becomes thermal energy inside the system: the box and floor warm up"},
+             {a: "Box", b: "Earth", name: "gravity", w: {Box: 0}, inNote: "the height doesn’t change, so no energy moves"}]},
+    lift: {label: "A person lifts a box", main: "Box", objs: ["Box", "Earth", "Person"], desc: "A person lifts a box straight up at constant speed.",
+      ints: [{a: "Box", b: "Person", name: "person’s push", w: {Box: 1}, inNote: "energy moves from the person’s internal (chemical) energy to the box"},
+             {a: "Box", b: "Earth", name: "gravity", w: {Box: -1}, inNote: "energy moves into <var>U</var><sub>g</sub>"}]},
+    spring: {label: "A spring pushes a cart", main: "Cart", objs: ["Cart", "Spring", "Earth"], desc: "A compressed spring pushes a cart along a level, frictionless track, until the cart leaves the spring.",
+      ints: [{a: "Cart", b: "Spring", name: "spring force", w: {Cart: 1}, inNote: "<var>U</var><sub>s</sub> becomes <var>K</var> inside the system"},
+             {a: "Cart", b: "Earth", name: "gravity", w: {Cart: 0}, inNote: "the track is level, so no energy moves"}]}
+  };
+  let cur = "fall", inside = new Set(["Ball"]);
+  segButtons($("sys-sc"), Object.entries(SC).map(([k, v]) => [k, v.label]), id => { cur = id; inside = new Set([SC[id].main]); build(); draw(); }, "fall");
+  function build(){
+    const sc = SC[cur], f = $("sys-objs");
+    f.innerHTML = "<legend>Inside the system:</legend>";
+    sc.objs.forEach(o => {
+      const l = document.createElement("label");
+      const main = o === sc.main;
+      l.innerHTML = `<input type="checkbox" ${inside.has(o) ? "checked" : ""} ${main ? "disabled" : ""}> ${o}${main ? " (always)" : ""}`;
+      l.querySelector("input").addEventListener("change", e => { e.target.checked ? inside.add(o) : inside.delete(o); draw(); });
+      f.appendChild(l);
+    });
+    $("sys-desc").textContent = sc.desc;
+  }
+  function draw(){
+    const sc = SC[cur], n = sc.objs.length;
+    const xs = n === 2 ? [140, 380] : [70, 260, 450], Y = 70, pos = {};
+    sc.objs.forEach((o, i) => pos[o] = xs[i]);
+    let g = "", net = 0, lines = [], anyExt = false;
+    sc.ints.forEach(it => {
+      const ia = inside.has(it.a), ib = inside.has(it.b), x1 = pos[it.a], x2 = pos[it.b];
+      const internal = ia && ib, external = ia !== ib;
+      const far = Math.abs(sc.objs.indexOf(it.a) - sc.objs.indexOf(it.b)) > 1;
+      const path = far ? `M${x1},${Y + 24} Q${(x1 + x2) / 2},${Y + 110} ${x2},${Y + 24}` : `M${x1 + 52},${Y} L${x2 - 52},${Y}`;
+      g += `<path class="s${internal ? "" : " dash"}" d="${path}" fill="none"/>`;
+      const lx = (x1 + x2) / 2, ly = far ? Y + 88 : Y - 30;
+      g += text(lx, ly, it.name, "middle", 13, "lab");
+      g += text(lx, ly + 16, internal ? "internal" : external ? "external" : "", "middle", 12, "lab");
+      if(external){
+        anyExt = true;
+        const o = ia ? it.a : it.b, wv = it.w[o] || 0; net += wv;
+        lines.push(`<p><strong>${cap(it.name)}</strong> crosses the boundary: it is external. ${wv > 0 ? "It does <strong>positive work</strong> on the system (energy in)." : wv < 0 ? "It does <strong>negative work</strong> on the system (energy out)." : "It does no work on the system."}</p>`);
+      } else if(internal){
+        lines.push(`<p><strong>${cap(it.name)}</strong> is internal: ${it.inNote}. The total doesn’t change.</p>`);
+      } else lines.push(`<p><strong>${cap(it.name)}</strong> acts between two objects outside the system, so it doesn’t matter here.</p>`);
+    });
+    sc.objs.forEach(o => {
+      const x = pos[o], ins = inside.has(o);
+      g += `<rect x="${x - 50}" y="${Y - 24}" width="100" height="48" rx="10" style="fill:${ins ? "var(--tint)" : "var(--paper)"};stroke:var(--ink);stroke-width:${ins ? 3 : 1.5}${ins ? "" : ";stroke-dasharray:5 4"}"/>`;
+      g += text(x, Y + 5, o, "middle", 15, "lab");
+      g += text(x, Y + 42, ins ? "inside" : "outside", "middle", 12, "lab");
+    });
+    $("sys-svg").innerHTML = g;
+    let verdict;
+    if(net > 0) verdict = "Net external work is positive, so the system’s total energy <strong>increases</strong>. This system is open.";
+    else if(net < 0) verdict = "Net external work is negative, so the system’s total energy <strong>decreases</strong>. This system is open.";
+    else if(anyExt && sc.ints.some(it => inside.has(it.a) !== inside.has(it.b) && (it.w[inside.has(it.a) ? it.a : it.b] || 0) !== 0))
+      verdict = "The external works cancel: net external work is zero, so the system’s total energy <strong>stays the same</strong>.";
+    else verdict = "No net work crosses the boundary, so the system’s total energy <strong>stays the same</strong>. This system is closed.";
+    $("sys-read").innerHTML = lines.join("") + `<p class="verdict">${verdict}</p>`;
+  }
+  function cap(s){ return s[0].toUpperCase() + s.slice(1); }
+  build(); draw();
+})();
+
+/* ---------- LOL explorer ---------- */
+(function(){
+  const SC = {
+    loop: {label: "Spring launches a cart", obj: "cart", spring: "Spring", fric: "Track", i: {Us: 5}, f0: {K: 2, Ug: 3}, fF: {K: 1, Ug: 3, th: 1},
+      desc: "A compressed spring launches a cart from rest into a vertical loop. Final moment: the cart is moving at the top of the loop."},
+    hill: {label: "Car coasts up a hill", obj: "car", fric: "Road", i: {K: 4}, f0: {Ug: 4}, fF: {Ug: 3, th: 1},
+      desc: "A car in neutral rolls up a hill until it stops. Initial: moving at the bottom. Final: stopped on the hill."},
+    push: {label: "Pushing a stalled car", obj: "car", fric: "Road", Wp: 4, i: {}, f0: {K: 4}, fF: {K: 2, th: 2},
+      desc: "A person pushes a stalled car from rest along a level road. The person stays outside the system. Final: the car is rolling."},
+    bricks: {label: "Spring launches bricks", obj: "bricks", spring: "Spring", fric: "Air", i: {Us: 5}, f0: {Ug: 5}, fF: {Ug: 4, th: 1},
+      desc: "A load of bricks rests on a compressed spring and is launched straight up. Final: the bricks at their highest point."},
+    bungee: {label: "Bungee jump", obj: "jumper", spring: "Cord", fric: "Air", i: {Ug: 5}, f0: {Us: 5}, fF: {Ug: 1, Us: 3, th: 1},
+      desc: "A jumper steps off a platform and falls until the cord is stretched the most. Zero height is the lowest point without air resistance."},
+    drop: {label: "Ball dropped", obj: "ball", fric: "Air", i: {Ug: 4}, f0: {K: 4}, fF: {K: 3, th: 1},
+      desc: "A ball is dropped from rest. Final: just before it hits the ground."}
+  };
+  let cur = "loop";
+  const st = {earth: true, spring: true, fric: false, surf: false};
+  segButtons($("lol-sc"), Object.entries(SC).map(([k, v]) => [k, v.label]), id => { cur = id; Object.assign(st, {earth: true, spring: true, fric: false, surf: false}); build(); draw(); }, "loop");
+  function add(key, label, disabled){
+    const l = document.createElement("label");
+    l.innerHTML = `<input type="checkbox" ${st[key] ? "checked" : ""} ${disabled ? "disabled" : ""}> ${label}`;
+    l.querySelector("input").addEventListener("change", e => {
+      st[key] = e.target.checked;
+      if(key === "fric"){ if(!st.fric) st.surf = false; build(); }
+      draw();
+    });
+    $("lol-opts").appendChild(l);
+  }
+  function build(){
+    const sc = SC[cur];
+    $("lol-opts").innerHTML = "<legend>Options:</legend>";
+    add("earth", "Earth is in the system");
+    if(sc.spring) add("spring", `${sc.spring} is in the system`);
+    add("fric", sc.fric === "Air" ? "Include air resistance" : "Include friction");
+    add("surf", `${sc.fric} is in the system`, !st.fric);
+    $("lol-desc").textContent = sc.desc;
+  }
+  const g0v = (o, k) => o[k] || 0;
+  function draw(){
+    const sc = SC[cur], ini = sc.i, fin = st.fric ? sc.fF : sc.f0;
+    const spec = {i: {K: g0v(ini, "K")}, f: {K: g0v(fin, "K")}, W: [], sys: [sc.obj]};
+    const notes = [];
+    const wg = g0v(ini, "Ug") - g0v(fin, "Ug");
+    if(st.earth){
+      spec.i.Ug = g0v(ini, "Ug"); spec.f.Ug = g0v(fin, "Ug"); spec.sys.push("Earth");
+      if(wg) notes.push("Earth is inside, so gravity is internal. Its energy shows up as <var>U</var><sub>g</sub> bars.");
+    } else if(wg){
+      spec.W.push({v: wg, n: "gravity"});
+      notes.push(`Earth is outside, so there are no <var>U</var><sub>g</sub> bars. Gravity is an external force and does <strong>${wg > 0 ? "+" : "−"}${Math.abs(wg)} blocks</strong> of work instead.`);
+    } else notes.push("Earth is outside, but the height doesn’t change, so gravity does no work.");
+    if(sc.spring){
+      const ws = g0v(ini, "Us") - g0v(fin, "Us"), nm = sc.spring.toLowerCase();
+      if(st.spring){ spec.i.Us = g0v(ini, "Us"); spec.f.Us = g0v(fin, "Us"); spec.sys.push(nm); notes.push(`The ${nm} is inside, so its stored energy appears as <var>U</var><sub>s</sub> bars.`); }
+      else if(ws){ spec.W.push({v: ws, n: nm}); notes.push(`The ${nm} is outside, so there are no <var>U</var><sub>s</sub> bars. The ${nm} pushes or pulls from outside and does <strong>${ws > 0 ? "+" : "−"}${Math.abs(ws)} blocks</strong> of work.`); }
+    }
+    if(sc.Wp){ spec.W.push({v: sc.Wp, n: "person"}); notes.push(`The person is outside the system and does <strong>+${sc.Wp} blocks</strong> of work on it.`); }
+    if(st.fric){
+      const nm = sc.fric.toLowerCase();
+      if(st.surf){ spec.f.Eth = fin.th; spec.sys.push(nm); notes.push(`The ${nm} is inside, so friction is internal. The ${fin.th} block${fin.th > 1 ? "s" : ""} stay in the system as thermal energy, Δ<var>E</var><sub>th</sub>.`); }
+      else { spec.W.push({v: -fin.th, n: nm === "air" ? "air" : "friction"}); notes.push(`The ${nm} is outside, so ${nm === "air" ? "air resistance" : "friction"} is external. It does <strong>−${fin.th} block${fin.th > 1 ? "s" : ""}</strong> of work: energy leaves the system.`); }
+    } else notes.push(`No ${sc.fric === "Air" ? "air resistance" : "friction"}, so no thermal energy is produced.`);
+    renderLOL($("lol-out"), spec);
+    const ti = (spec.i.K || 0) + (spec.i.Ug || 0) + (spec.i.Us || 0), tw = spec.W.reduce((a, w) => a + w.v, 0);
+    const tf = (spec.f.K || 0) + (spec.f.Ug || 0) + (spec.f.Us || 0) + (spec.f.Eth || 0);
+    $("lol-read").innerHTML = notes.map(n => `<p>${n}</p>`).join("") + `<p class="verdict">Balance check: ${ti} blocks in + ${tw >= 0 ? tw : "(" + tw + ")"} work = ${tf} blocks out ✓</p>`;
+  }
+  build(); draw();
+})();
+
+/* ---------- LOL builder ---------- */
+(function(){
+  const TASKS = [
+    {name: "1", sys: ["ball", "Earth"], ans: {iUg: 4, fK: 4},
+     text: "A ball is dropped from rest and falls until just before it hits the floor. No air resistance. <strong>System: ball + Earth.</strong> The ball starts with 4 blocks of gravitational potential energy.",
+     hint: "Earth is inside, so gravity is internal: no work crosses the boundary. The <var>U</var><sub>g</sub> turns into <var>K</var>.",
+     why: "Gravity is internal, so 4 blocks of <var>U</var><sub>g</sub> become 4 blocks of <var>K</var>."},
+    {name: "2", sys: ["ball"], ans: {W: 4, fK: 4},
+     text: "The same fall, but now the <strong>system is the ball alone.</strong> The ball still gains 4 blocks of kinetic energy.",
+     hint: "A single object can’t store <var>U</var><sub>g</sub>. With Earth outside, gravity is external and does work on the ball.",
+     why: "With Earth outside there is no <var>U</var><sub>g</sub>. Gravity does +4 blocks of work, which becomes 4 blocks of <var>K</var>."},
+    {name: "3", sys: ["box", "floor"], ans: {W: 5, fK: 3, fEth: 2},
+     text: "A person pushes a box, starting from rest, across a rough, level floor. The person does 5 blocks of work, and 2 blocks become thermal energy. <strong>System: box + floor.</strong>",
+     hint: "The person is outside, so their push is work coming in. The floor is inside, so friction makes thermal energy inside the system.",
+     why: "5 blocks of work come in; 2 become thermal energy and 3 become kinetic energy."},
+    {name: "4", sys: ["block", "spring", "Earth"], ans: {iUs: 3, fUg: 3},
+     text: "A compressed spring holding 3 blocks of energy launches a block up a frictionless ramp. Final: the block at its highest point. <strong>System: block + spring + Earth.</strong>",
+     hint: "Everything that pushes on the block is inside the system. At the highest point the block is momentarily at rest.",
+     why: "All 3 blocks of <var>U</var><sub>s</sub> become <var>U</var><sub>g</sub>; nothing crosses the boundary."},
+    {name: "5", sys: ["sled", "Earth"], ans: {iUg: 5, W: -2, fK: 3},
+     text: "A sled starts from rest at the top of a rough hill with 5 blocks of <var>U</var><sub>g</sub> and reaches the bottom with 3 blocks of <var>K</var>. <strong>System: sled + Earth</strong> (the snow is outside).",
+     hint: "The snow is outside, so friction is external. It takes energy out of the system: negative work.",
+     why: "Friction from the snow does −2 blocks of work, so 5 blocks of <var>U</var><sub>g</sub> leave only 3 blocks of <var>K</var>."}
+  ];
+  const KEYS = [["iK", "K", "", 0, 6], ["iUg", "U", "g", 0, 6], ["iUs", "U", "s", 0, 6], ["W", "W", "ext", -6, 6], ["fK", "K", "", 0, 6], ["fUg", "U", "g", 0, 6], ["fUs", "U", "s", 0, 6], ["fEth", "ΔE", "th", 0, 6]];
+  const GROUPS = [["Initial bars", ["iK", "iUg", "iUs"]], ["Work crossing the boundary", ["W"]], ["Final bars", ["fK", "fUg", "fUs", "fEth"]]];
+  let ti = 0, st = {};
+  const reset = () => KEYS.forEach(k => st[k[0]] = 0);
+  reset();
+  segButtons($("bld-tasks"), TASKS.map((t, i) => [i, "Task " + t.name]), i => { ti = i; reset(); $("bld-fb").innerHTML = ""; drawTask(); draw(); }, 0);
+  const sym = (m, s) => (m === "ΔE" ? "Δ<var>E</var>" : `<var>${m}</var>`) + (s ? `<sub>${s}</sub>` : "");
+  GROUPS.forEach(([title, keys]) => {
+    const d = document.createElement("div"); d.className = "grp";
+    d.innerHTML = `<h4>${title}</h4>` + keys.map(k => {
+      const K = KEYS.find(x => x[0] === k);
+      return `<div class="stp"><span class="m">${sym(K[1], K[2])}</span><button type="button" data-k="${k}" data-d="-1" aria-label="decrease">−</button><output id="bld-${k}">0</output><button type="button" data-k="${k}" data-d="1" aria-label="increase">+</button></div>`;
+    }).join("");
+    $("bld-grid").appendChild(d);
+  });
+  $("bld-grid").addEventListener("click", e => {
+    const b = e.target.closest("button[data-k]"); if(!b) return;
+    const K = KEYS.find(x => x[0] === b.dataset.k);
+    st[K[0]] = Math.max(K[3], Math.min(K[4], st[K[0]] + +b.dataset.d));
+    $("bld-fb").innerHTML = ""; draw();
+  });
+  function spec(){
+    return {i: {K: st.iK, Ug: st.iUg, Us: st.iUs}, f: {K: st.fK, Ug: st.fUg, Us: st.fUs, Eth: st.fEth},
+            W: st.W ? [{v: st.W, n: ""}] : [], sys: TASKS[ti].sys};
+  }
+  function drawTask(){ $("bld-task").innerHTML = `<p>${TASKS[ti].text}</p>`; }
+  function draw(){
+    KEYS.forEach(k => $("bld-" + k[0]).textContent = st[k[0]]);
+    renderLOL($("bld-out"), spec());
+  }
+  $("bld-check").addEventListener("click", () => {
+    const t = TASKS[ti], ok = KEYS.every(k => (st[k[0]] || 0) === (t.ans[k[0]] || 0));
+    const tin = st.iK + st.iUg + st.iUs, tf = st.fK + st.fUg + st.fUs + st.fEth;
+    if(ok) $("bld-fb").innerHTML = `✓ <strong>Correct.</strong> ${t.why}`;
+    else if(tin + st.W !== tf) $("bld-fb").innerHTML = `✗ Your chart doesn’t balance yet: ${tin} blocks + (${st.W}) work should equal the ${tf} final blocks.`;
+    else $("bld-fb").innerHTML = `✗ It balances, but it doesn’t match this situation. Hint: ${t.hint}`;
+  });
+  $("bld-clear").addEventListener("click", () => { reset(); $("bld-fb").innerHTML = ""; draw(); });
+  $("bld-show").addEventListener("click", () => { reset(); Object.assign(st, TASKS[ti].ans); $("bld-fb").innerHTML = TASKS[ti].why; draw(); });
+  drawTask(); draw();
+})();
+
+/* ---------- Energy track explorer ---------- */
+(function(){
+  const SH = {
+    valley: {label: "Valley", y: x => 5 * (1 - Math.sin(Math.PI * x / 12)), dy: x => -5 * Math.PI / 12 * Math.cos(Math.PI * x / 12), hi: 6},
+    hump: {label: "Valley with a hill", y: x => 5 * (1 - Math.sin(Math.PI * x / 12)) + 1.8 * Math.exp(-(((x - 6) / 1.3) ** 2)),
+           dy: x => -5 * Math.PI / 12 * Math.cos(Math.PI * x / 12) + 1.8 * Math.exp(-(((x - 6) / 1.3) ** 2)) * (-2 * (x - 6) / 1.69), hi: 3.5}
+  };
+  let shape = "valley";
+  const st = {x: 0, u: 0, th: 0, E: 0, running: false, stopped: false};
+  segButtons($("trk-shape"), Object.entries(SH).map(([k, v]) => [k, v.label]), id => { shape = id; reset(); }, "valley");
+  ["trk-h", "trk-u", "trk-m"].forEach(id => $(id).addEventListener("input", reset));
+  $("trk-go").addEventListener("click", () => { if(st.stopped) reset(); st.running = !st.running; $("trk-go").textContent = st.running ? "Pause" : "Release"; if(reduceMotion && st.running){ for(let i = 0; i < 600 && !st.stopped; i++) step(1 / 60); st.running = false; $("trk-go").textContent = "Release"; draw(); } });
+  $("trk-reset").addEventListener("click", reset);
+  const X = x => 20 + x * 30, Y = y => 236 - y * 36;
+  function x0For(h){
+    const s = SH[shape]; let a = 0, b = s.hi;
+    for(let i = 0; i < 50; i++){ const m = (a + b) / 2; s.y(m) > h ? a = m : b = m; }
+    return (a + b) / 2;
+  }
+  function vals(){ return {h: +$("trk-h").value, mu: +$("trk-u").value, m: +$("trk-m").value}; }
+  function reset(){
+    const {h, m} = vals();
+    $("trk-h-out").textContent = fmt(h, 1) + " m"; $("trk-u-out").textContent = (+$("trk-u").value).toFixed(2); $("trk-m-out").textContent = m + " kg";
+    st.x = x0For(Math.max(h, shape === "hump" ? 1.2 : 1)); st.u = 0; st.th = 0; st.E = m * g0 * SH[shape].y(st.x); st.running = false; st.stopped = false;
+    $("trk-go").textContent = "Release"; draw();
+  }
+  function step(dt){
+    const s = SH[shape], {mu, m} = vals(), n = 40, h = dt / n;
+    for(let i = 0; i < n; i++){
+      const sl = s.dy(st.x), cth = 1 / Math.sqrt(1 + sl * sl), sth = sl * cth;
+      if(mu > 0 && Math.abs(st.u) < 0.03 && Math.abs(sth) <= mu * cth){ st.u = 0; st.stopped = true; st.running = false; $("trk-go").textContent = "Release"; return; }
+      const sgn = st.u === 0 ? -Math.sign(sth) : Math.sign(st.u);
+      const a = -g0 * sth - sgn * mu * g0 * cth;
+      st.u += a * h;
+      const ds = Math.abs(st.u) * h;
+      st.x += st.u * cth * h;
+      st.th += mu * m * g0 * cth * ds;
+      if(st.x < 0){ st.x = 0; st.u = Math.abs(st.u); }
+      if(st.x > 12){ st.x = 12; st.u = -Math.abs(st.u); }
+      const Kleft = st.E - m * g0 * s.y(st.x) - st.th;
+      if(Kleft <= 0){ st.th = Math.min(st.th, st.E - m * g0 * s.y(st.x)); st.u = 0; }
+      else st.u = Math.sign(st.u || a) * Math.sqrt(2 * Kleft / m);
+    }
+  }
+  function draw(){
+    const s = SH[shape], {m} = vals();
+    let pts = [];
+    for(let x = 0; x <= 12.001; x += 0.1) pts.push(`${X(x).toFixed(1)},${Y(s.y(x)).toFixed(1)}`);
+    let g = `<polygon points="${X(0)},${Y(0) + 10} ${pts.join(" ")} ${X(12)},${Y(0) + 10}" class="s fpan thin"/>`;
+    g += `<line class="s ref" x1="${X(0)}" y1="${Y(s.y(x0For(vals().h)))}" x2="${X(12)}" y2="${Y(s.y(x0For(vals().h)))}"/>`;
+    g += text(X(6), Y(s.y(x0For(vals().h))) - 6, "release height", "middle", 11, "lab");
+    const sl = s.dy(st.x), nx = -sl / Math.sqrt(1 + sl * sl), ny = 1 / Math.sqrt(1 + sl * sl);
+    const cxp = X(st.x) + nx * 11 * 30 / 36 * 0 + nx * 10, cyp = Y(s.y(st.x)) - ny * 10;
+    g += `<circle class="s fp" cx="${cxp.toFixed(1)}" cy="${cyp.toFixed(1)}" r="10"/>`;
+    g += `<line class="s thin" x1="${X(0)}" y1="${Y(0)}" x2="${X(12)}" y2="${Y(0)}" stroke-dasharray="2 4"/>` + text(X(0) + 2, Y(0) + 24, "zero height", "start", 11, "lab");
+    // bars
+    const Ug = m * g0 * s.y(st.x), Kv = Math.max(0, st.E - Ug - st.th), tot = st.E, sc = 170 / Math.max(tot, 1);
+    const bars = [["K", "", Kv], ["U", "g", Ug], ["ΔE", "th", st.th], ["E", "total", tot]];
+    const b0 = 236;
+    g += `<line class="axis" x1="408" y1="${b0}" x2="596" y2="${b0}" style="stroke:var(--ink);stroke-width:2.5"/>`;
+    bars.forEach(([a, sub, v], i) => {
+      const x = 418 + i * 45, hh = v * sc;
+      g += `<rect x="${x}" y="${(b0 - hh).toFixed(1)}" width="32" height="${hh.toFixed(1)}" style="fill:${i === 3 ? "var(--paper)" : "var(--accent)"};stroke:var(--ink);stroke-width:1.5${i === 3 ? ";stroke-dasharray:4 3" : ""}"/>`;
+      g += text(x + 16, b0 + 22, lab(a, sub, "", 10), "middle", 15);
+    });
+    g += text(502, 30, "Energy (cart + track + Earth)", "middle", 12, "lab");
+    $("trk-svg").innerHTML = g;
+    const v = Math.sqrt(2 * Kv / m);
+    $("trk-read").innerHTML = `<p class="m"><var>K</var> = ${nfmt(Math.round(Kv))} J, &nbsp;<var>U</var><sub>g</sub> = ${nfmt(Math.round(Ug))} J, &nbsp;Δ<var>E</var><sub>th</sub> = ${nfmt(Math.round(st.th))} J, &nbsp;total = ${nfmt(Math.round(tot))} J</p>
+      <p class="m">Height ${fmt(s.y(st.x), 2)} m, speed ${fmt(v, 2)} m/s</p>
+      <p class="verdict">${+$("trk-u").value === 0 ? "No friction: <var>K</var> and <var>U</var><sub>g</sub> trade back and forth, and the cart always returns to its release height." : st.stopped ? "The cart has stopped. All of the energy it started with is now thermal energy and leftover <var>U</var><sub>g</sub>. The total never changed." : "With friction, thermal energy keeps growing and the cart can’t climb back to its release height. The total stays the same."}</p>`;
+  }
+  animate($("trk-svg"), dt => { if(st.running){ step(dt); draw(); } });
+  reset();
+})();
+
+function drawArrows(chart, cur){
+  const svg = chart.querySelector("svg.arrows");
+  if(!svg) return;
+  svg.innerHTML = "";
+  const box = chart.getBoundingClientRect();
+  if(!box.width) return;
+  svg.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
+  chart.querySelectorAll("[data-from]").forEach(t => {
+    const line = t.closest(".ln");
+    if(+line.dataset.s > cur) return;
+    const src = document.getElementById(t.dataset.from);
+    if(!src || +src.dataset.s > cur) return;
+    const a = src.getBoundingClientRect(), b = t.getBoundingClientRect();
+    const toLeft = b.left + b.width/2 < a.left;
+    const sx = (toLeft ? a.left : a.right) - box.left;
+    const sy = a.top + a.height/2 - box.top;
+    const tg = line.querySelector(".tag");
+    let d;
+    if(tg){
+      const r = tg.getBoundingClientRect();
+      const ex = (toLeft ? r.right + 6 : r.left - 6) - box.left;
+      const ey = r.top + r.height/2 - box.top;
+      const k = toLeft ? -1 : 1;
+      d = `M${sx},${sy} C${sx + k*60},${sy} ${ex - k*60},${ey} ${ex},${ey}`;
+    } else {
+      const ex = b.left + b.width/2 - box.left, ey = b.bottom - box.top + 6;
+      d = `M${sx},${sy} C${sx + (ex - sx) * 0.6},${sy} ${ex},${ey + 46} ${ex},${ey}`;
+    }
+    const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    p.setAttribute("d", d);
+    p.setAttribute("marker-end", "url(#ahc)");
+    svg.appendChild(p);
+  });
+}
+
+const redraws = [];
+document.querySelectorAll("[data-stepper]").forEach(wrap => {
+  const notes = NOTES[wrap.dataset.stepper];
+  const chart = wrap.querySelector(".tchart:not(.blank)");
+  const lines = [...chart.querySelectorAll(".ln[data-s]")];
+  const max = Math.max(...lines.map(l => +l.dataset.s));
+  const narr = wrap.querySelector(".narr");
+  const btn = a => wrap.querySelector(`.ctrl [data-act="${a}"]`);
+  let cur = 0;
+  const ol = wrap.querySelector(".print-notes");
+  notes.forEach(n => { const li = document.createElement("li"); li.innerHTML = n; ol.appendChild(li); });
+  function render(){
+    lines.forEach(l => {
+      const s = +l.dataset.s;
+      l.classList.toggle("hid", s > cur);
+      l.classList.toggle("now", s === cur);
+    });
+    narr.innerHTML = cur === 0
+      ? "Press <strong>Next step</strong> to build the solution one line at a time."
+      : `<strong>Step ${cur} of ${max}.</strong> ${notes[cur-1]}`;
+    btn("prev").disabled = cur === 0;
+    btn("next").disabled = cur === max;
+    btn("all").disabled = cur === max;
+    drawArrows(chart, cur);
+  }
+  wrap.querySelector(".ctrl").addEventListener("click", e => {
+    const act = e.target.closest("button")?.dataset.act;
+    if(act === "next") cur = Math.min(max, cur + 1);
+    else if(act === "prev") cur = Math.max(0, cur - 1);
+    else if(act === "all") cur = max;
+    else if(act === "reset") cur = 0;
+    else return;
+    render();
+  });
+  redraws.push(() => drawArrows(chart, cur));
+  render();
+});
+window.addEventListener("resize", () => redraws.forEach(f => f()));
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => redraws.forEach(f => f()));
+
+
+
+/* ---------- Practice ---------- */
+document.querySelectorAll(".prob").forEach((p, i) => {
+  const fb = p.querySelector(".fb"), sol = p.querySelector(".psol"), sb = p.querySelector(".showsol");
+  const inputs = [...p.querySelectorAll("input[data-ans]")];
+  const check = () => {
+    let right = 0, filled = 0;
+    inputs.forEach(inp => {
+      inp.classList.remove("ok", "no");
+      if(inp.value.trim() === "") return;
+      filled++;
+      const v = parseFloat(inp.value), ans = +inp.dataset.ans;
+      const ok = Math.abs(v - ans) <= Math.max(0.02 * Math.abs(ans), 0.05);
+      inp.classList.add(ok ? "ok" : "no"); if(ok) right++;
+    });
+    if(filled === 0) fb.textContent = "Type an answer first.";
+    else if(right === inputs.length) fb.innerHTML = "✓ <strong>Correct.</strong> Nice work.";
+    else fb.innerHTML = `✗ ${right ? "Partly right. " : ""}Hint: ${p.dataset.hint}`;
+  };
+  p.querySelector(".check").addEventListener("click", check);
+  inputs.forEach(inp => inp.addEventListener("keydown", e => { if(e.key === "Enter") check(); }));
+  sb.addEventListener("click", () => {
+    sol.hidden = !sol.hidden;
+    sb.setAttribute("aria-expanded", String(!sol.hidden));
+    sb.textContent = sol.hidden ? "Show solution" : "Hide solution";
+    if(!sol.hidden) requestAnimationFrame(() => redraws.forEach(f => f()));
+  });
+  const h = document.createElement("h3"); h.textContent = `Practice ${i + 1}`;
+  const c = sol.cloneNode(true); c.hidden = false; c.removeAttribute("data-stepper");
+  c.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
+  c.querySelectorAll(".ln.hid").forEach(e => e.classList.remove("hid"));
+  const item = document.createElement("div"); item.className = "keyitem"; item.append(h, c);
+  $("key").append(item);
+});
+
+
+</script>
+</body>
+</html>
+</body></html>
